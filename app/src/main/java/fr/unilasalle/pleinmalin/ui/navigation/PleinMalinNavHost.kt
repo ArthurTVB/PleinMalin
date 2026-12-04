@@ -1,0 +1,57 @@
+package fr.unilasalle.pleinmalin.ui.navigation
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.dropUnlessResumed
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.toRoute
+import fr.unilasalle.pleinmalin.ui.home.HomeRoute
+import fr.unilasalle.pleinmalin.ui.map.MapRoute
+import fr.unilasalle.pleinmalin.ui.settings.SettingsRoute
+import fr.unilasalle.pleinmalin.ui.stations.StationListRoute
+import fr.unilasalle.pleinmalin.ui.vehicles.VehiclesRoute
+
+/**
+ * Graphe de navigation : associe chaque destination à son écran.
+ * Les écrans ne connaissent pas le NavController : ils exposent des callbacks (onXxxClick).
+ * dropUnlessResumed ignore les doubles appuis pendant une transition.
+ */
+@Composable
+fun PleinMalinNavHost(
+    navController: NavHostController,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier
+) {
+    NavHost(
+        navController = navController,
+        startDestination = Destination.Home,
+        modifier = modifier
+    ) {
+        composable<Destination.Home> {
+            HomeRoute(
+                onSettingsClick = dropUnlessResumed { navController.navigate(Destination.Settings) },
+                contentPadding = contentPadding
+            )
+        }
+        composable<Destination.Map> { entry ->
+            // toRoute : récupère les arguments typés transmis par l'écran précédent
+            val route = entry.toRoute<Destination.Map>()
+            MapRoute(stationId = route.stationId, contentPadding = contentPadding)
+        }
+        composable<Destination.StationList> {
+            StationListRoute(
+                onStationClick = { stationId -> navController.navigateToStationOnMap(stationId) },
+                contentPadding = contentPadding
+            )
+        }
+        composable<Destination.Vehicles> {
+            VehiclesRoute(contentPadding = contentPadding)
+        }
+        composable<Destination.Settings> {
+            SettingsRoute(onBackClick = dropUnlessResumed { navController.popBackStack() })
+        }
+    }
+}
