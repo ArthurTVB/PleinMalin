@@ -24,6 +24,13 @@ sealed interface Destination {
     @Serializable
     data object Vehicles : Destination
 
+    /**
+     * Ajout ou modification d'un véhicule.
+     * @param vehicleId véhicule à modifier, null = nouveau véhicule
+     */
+    @Serializable
+    data class VehicleEditor(val vehicleId: Long? = null) : Destination
+
     @Serializable
     data object Settings : Destination
 }

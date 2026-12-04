@@ -13,6 +13,7 @@ import fr.unilasalle.pleinmalin.ui.map.MapRoute
 import fr.unilasalle.pleinmalin.ui.settings.SettingsRoute
 import fr.unilasalle.pleinmalin.ui.stations.StationListRoute
 import fr.unilasalle.pleinmalin.ui.vehicles.VehiclesRoute
+import fr.unilasalle.pleinmalin.ui.vehicles.editor.VehicleEditorRoute
 
 /**
  * Graphe de navigation : associe chaque destination à son écran.
@@ -48,7 +49,15 @@ fun PleinMalinNavHost(
             )
         }
         composable<Destination.Vehicles> {
-            VehiclesRoute(contentPadding = contentPadding)
+            VehiclesRoute(
+                onAddClick = dropUnlessResumed { navController.navigate(Destination.VehicleEditor()) },
+                // Information transmise entre écrans : l'id du véhicule à modifier
+                onEditClick = { vehicleId -> navController.navigate(Destination.VehicleEditor(vehicleId)) },
+                contentPadding = contentPadding
+            )
+        }
+        composable<Destination.VehicleEditor> {
+            VehicleEditorRoute(onClose = dropUnlessResumed { navController.popBackStack() })
         }
         composable<Destination.Settings> {
             SettingsRoute(onBackClick = dropUnlessResumed { navController.popBackStack() })

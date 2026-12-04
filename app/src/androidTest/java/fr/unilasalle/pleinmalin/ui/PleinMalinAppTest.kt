@@ -48,7 +48,7 @@ class PleinMalinAppTest {
     fun clickingATabShowsItsScreen() {
         tab(R.string.nav_vehicles).performClick()
 
-        rule.onNodeWithText(text(R.string.vehicles_coming_soon)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.vehicles_title)).assertIsDisplayed()
         tab(R.string.nav_vehicles).assertIsSelected()
     }
 
