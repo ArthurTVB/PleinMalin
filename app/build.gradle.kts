@@ -74,6 +74,8 @@ dependencies {
 
     // MapLibre : carte libre sans clé d'API (tuiles OpenFreeMap)
     implementation(libs.maplibre.compose)
+    // Moteur de rendu natif de MapLibre (OpenGL ES : compatible avec tous les appareils Android 9+)
+    implementation(libs.maplibre.native.runtime.opengl)
     // Position de l'utilisateur (Fused Location Provider) + extension coroutines (await)
     implementation(libs.play.services.location)
     implementation(libs.kotlinx.coroutines.play.services)
