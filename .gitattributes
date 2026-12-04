@@ -1,0 +1,7 @@
+# Fins de ligne normalisées : le script gradlew doit rester en LF pour la CI Linux
+* text=auto
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.webp binary
+*.png binary
