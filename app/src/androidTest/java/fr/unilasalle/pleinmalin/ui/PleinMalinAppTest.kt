@@ -40,7 +40,7 @@ class PleinMalinAppTest {
 
     @Test
     fun startsOnHomeTab() {
-        rule.onNodeWithText(text(R.string.home_greeting_anonymous)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.home_subtitle)).assertIsDisplayed()
         tab(R.string.nav_home).assertIsSelected()
     }
 
@@ -58,6 +58,6 @@ class PleinMalinAppTest {
         rule.onNodeWithText(text(R.string.settings_coming_soon)).assertIsDisplayed()
 
         rule.onNodeWithContentDescription(text(R.string.back)).performClick()
-        rule.onNodeWithText(text(R.string.home_coming_soon)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.home_subtitle)).assertIsDisplayed()
     }
 }

@@ -34,6 +34,11 @@ fun PleinMalinNavHost(
         composable<Destination.Home> {
             HomeRoute(
                 onSettingsClick = dropUnlessResumed { navController.navigate(Destination.Settings) },
+                // Information transmise entre écrans : l'id de la station à ouvrir sur la carte
+                onStationClick = { stationId -> navController.navigateToStationOnMap(stationId) },
+                onOpenMap = { navController.navigateToTab(TopLevelDestination.MAP) },
+                onVehicleClick = { navController.navigateToTab(TopLevelDestination.VEHICLES) },
+                onAddVehicle = dropUnlessResumed { navController.navigate(Destination.VehicleEditor()) },
                 contentPadding = contentPadding
             )
         }

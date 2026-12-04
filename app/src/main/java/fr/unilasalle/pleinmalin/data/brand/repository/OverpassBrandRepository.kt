@@ -9,6 +9,7 @@ import fr.unilasalle.pleinmalin.data.brand.remote.OverpassResponseDto
 import fr.unilasalle.pleinmalin.data.common.model.GeoBounds
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 
 /**
  * Enseignes via Overpass (OpenStreetMap), mises en cache dans Room pendant 30 jours.
@@ -41,17 +42,24 @@ class OverpassBrandRepository(
 
     override suspend fun getKnownBrandNames(): List<String> = dao.getAllBrandNames()
 
-    /** Essaie chaque serveur ; relance la dernière erreur si tous échouent. */
+    /**
+     * Essaie chaque serveur ; si tous échouent (serveurs saturés : erreur 502 fréquente),
+     * recommence après une pause croissante. Relance la dernière erreur après le dernier essai.
+     * Exécuté en arrière-plan : ces pauses ne bloquent jamais l'écran.
+     */
     private suspend fun queryWithFallback(query: String): OverpassResponseDto {
         var lastError: Exception? = null
-        for (api in apis) {
-            try {
-                return api.query(query)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                Log.w(TAG, "Serveur Overpass indisponible, essai du suivant", e)
-                lastError = e
+        RETRY_DELAYS_MS.forEachIndexed { round, pause ->
+            if (pause > 0) delay(pause)
+            for (api in apis) {
+                try {
+                    return api.query(query)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Log.w(TAG, "Serveur Overpass indisponible (essai ${round + 1}), passage au suivant", e)
+                    lastError = e
+                }
             }
         }
         throw lastError ?: IllegalStateException("Aucun serveur Overpass configuré")
@@ -60,6 +68,8 @@ class OverpassBrandRepository(
     private companion object {
         const val TAG = "OverpassBrandRepo"
         const val MAX_SPAN_DEGREES = 1.0
+        /** Pause avant chaque série d'essais : immédiat, puis 5 s, puis 15 s. */
+        val RETRY_DELAYS_MS = listOf(0L, 5_000L, 15_000L)
         val CACHE_DURATION_MS = TimeUnit.DAYS.toMillis(30)
     }
 }
