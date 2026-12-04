@@ -1,10 +1,22 @@
 <resources>
     <string name="app_name">PleinMalin</string>
+    <string name="back">Retour</string>
 
-    <!-- Écran temporaire (remplacé par la navigation à l'étape suivante) -->
-    <string name="welcome_title">Bienvenue sur PleinMalin</string>
-    <string name="welcome_subtitle">Trouvez le carburant le moins cher autour de vous.</string>
-    <string name="welcome_fuels">Carburants suivis</string>
+    <!-- Navigation principale -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_map">Carte</string>
+    <string name="nav_stations">Stations</string>
+    <string name="nav_vehicles">Véhicules</string>
+    <string name="settings_title">Paramètres</string>
+
+    <!-- Écrans provisoires (remplacés au fil des étapes) -->
+    <string name="home_greeting_anonymous">Bonjour</string>
+    <string name="home_coming_soon">Station la plus proche, prix des carburants et informations sur votre véhicule.</string>
+    <string name="map_coming_soon">Carte des stations avec prix, filtres, favoris et recherche par ville.</string>
+    <string name="map_coming_soon_station">La carte s\'ouvrira sur la station n° %1$d.</string>
+    <string name="stations_coming_soon">Liste des stations autour de vous, avec filtres et rayon de recherche.</string>
+    <string name="vehicles_coming_soon">Vos véhicules, leurs carburants et le véhicule actuel.</string>
+    <string name="settings_coming_soon">Profil, enseigne favorite et préférences de recherche.</string>
 
     <!-- Noms des carburants (codes des étiquettes européennes) -->
     <string name="fuel_gazole">Gazole</string>

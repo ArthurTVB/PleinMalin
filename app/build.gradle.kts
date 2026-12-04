@@ -49,8 +49,8 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
-    // Barre de navigation en bas sur téléphone, rail latéral sur tablette (automatique)
-    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
+    // Classes de taille de fenêtre : barre en bas sur téléphone, rail latéral sur tablette
+    implementation(libs.androidx.compose.material3.adaptive)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
 
