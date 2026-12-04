@@ -1,63 +1,54 @@
 package fr.unilasalle.pleinmalin.ui.home
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import fr.unilasalle.pleinmalin.R
-import fr.unilasalle.pleinmalin.ui.components.AppBackground
-import fr.unilasalle.pleinmalin.ui.components.ComingSoon
-import fr.unilasalle.pleinmalin.ui.components.GlassIconButton
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Accueil (provisoire) : en-tête + accès aux paramètres. Contenu réel à l'étape "Accueil". */
 @Composable
 fun HomeRoute(
     onSettingsClick: () -> Unit,
+    onStationClick: (Long) -> Unit,
+    onOpenMap: () -> Unit,
+    onVehicleClick: () -> Unit,
+    onAddVehicle: () -> Unit,
     contentPadding: PaddingValues,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = viewModel(factory = HomeViewModel.Factory)
 ) {
-    AppBackground(modifier = modifier) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .statusBarsPadding()
-                .padding(contentPadding)
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.home_greeting_anonymous),
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.weight(1f)
-                )
-                GlassIconButton(
-                    iconRes = R.drawable.ic_settings,
-                    contentDescription = stringResource(R.string.settings_title),
-                    onClick = onSettingsClick
-                )
-            }
-            ComingSoon(
-                title = stringResource(R.string.nav_home),
-                description = stringResource(R.string.home_coming_soon)
-            )
-        }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants -> viewModel.onLocationPermissionResult(grants.values.any { it }) }
+
+    // Au retour sur l'écran (ex. depuis les réglages Android), on revérifie la permission
+    LifecycleResumeEffect(viewModel) {
+        viewModel.onResume()
+        onPauseOrDispose { }
     }
+
+    HomeScreen(
+        uiState = uiState,
+        onRefresh = viewModel::refresh,
+        onRetryLocation = viewModel::locate,
+        onRequestPermission = {
+            permissionLauncher.launch(
+                arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+            )
+        },
+        onSettingsClick = onSettingsClick,
+        onStationClick = onStationClick,
+        onOpenMap = onOpenMap,
+        onVehicleClick = onVehicleClick,
+        onAddVehicle = onAddVehicle,
+        contentPadding = contentPadding,
+        modifier = modifier
+    )
 }

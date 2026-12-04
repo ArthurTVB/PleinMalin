@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
+import com.google.android.gms.location.CurrentLocationRequest
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
@@ -32,11 +33,24 @@ class FusedLocationRepository(private val context: Context) : LocationRepository
     @OptIn(ExperimentalCoroutinesApi::class)
     override suspend fun getCurrentLocation(): GeoPoint {
         if (!hasPermission()) throw LocationPermissionException()
+        val precise = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) ==
+            PackageManager.PERMISSION_GRANTED
+        val request = CurrentLocationRequest.Builder()
+            // GPS si la position précise est autorisée, sinon Wi-Fi / antennes (~100 m)
+            .setPriority(if (precise) Priority.PRIORITY_HIGH_ACCURACY else Priority.PRIORITY_BALANCED_POWER_ACCURACY)
+            // Une position de moins d'une minute est réutilisée : réponse immédiate
+            .setMaxUpdateAgeMillis(MAX_AGE_MS)
+            // Sans réponse au bout de 10 s (intérieur, GPS coupé...), on abandonne au lieu d'attendre indéfiniment
+            .setDurationMillis(TIMEOUT_MS)
+            .build()
         val cancellation = CancellationTokenSource()
-        // Précision "équilibrée" (~100 m) : suffisante pour trouver des stations, plus rapide et économe
-        val location = client.getCurrentLocation(Priority.PRIORITY_BALANCED_POWER_ACCURACY, cancellation.token)
-            .await(cancellation)
-            ?: client.lastLocation.await()   // repli : dernière position connue
+        val location = client.getCurrentLocation(request, cancellation.token).await(cancellation)
+            ?: client.lastLocation.await()   // repli : dernière position connue du téléphone
         return location?.let { GeoPoint(it.latitude, it.longitude) } ?: throw LocationUnavailableException()
+    }
+
+    private companion object {
+        const val TIMEOUT_MS = 10_000L
+        const val MAX_AGE_MS = 60_000L
     }
 }

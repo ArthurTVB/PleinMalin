@@ -11,6 +11,49 @@
     <string name="value_liters">%1$d L</string>
     <string name="value_km">%1$d km</string>
 
+    <string name="retry">Réessayer</string>
+    <string name="error_network">Pas de connexion Internet. Vérifiez votre réseau.</string>
+    <string name="error_server">Le service des prix ne répond pas. Réessayez dans quelques instants.</string>
+
+    <!-- Stations (commun) -->
+    <string name="station_generic">Station-service</string>
+    <string name="station_open">Ouvert</string>
+    <string name="station_closed">Fermé</string>
+    <string name="price_updated">Mis à jour %1$s</string>
+
+    <!-- Accueil -->
+    <string name="home_greeting_anonymous">Bonjour</string>
+    <string name="home_greeting">Bonjour, %1$s</string>
+    <string name="home_subtitle">Faites le plein au meilleur prix</string>
+    <string name="home_offline_banner">Données hors-ligne : les prix affichés peuvent ne pas être à jour.</string>
+    <string name="home_locating">Recherche de votre position…</string>
+    <string name="home_loading_stations">Chargement des stations autour de vous…</string>
+    <string name="home_permission_title">Localisation désactivée</string>
+    <string name="home_permission_message">Autorisez l\'accès à votre position pour voir la station la plus proche, ou cherchez une ville sur la carte.</string>
+    <string name="home_location_unavailable_title">Position introuvable</string>
+    <string name="home_location_unavailable_message">Vérifiez que la localisation de votre téléphone est activée, puis réessayez.</string>
+    <string name="home_search_on_map">Chercher sur la carte</string>
+    <string name="home_no_station_title">Aucune station à proximité</string>
+    <string name="home_no_station_message">Aucune station vendant vos carburants à moins de %1$d km. Agrandissez le rayon dans les paramètres ou cherchez sur la carte.</string>
+    <string name="home_nearest_title">Station la plus proche</string>
+    <string name="home_open_on_map">Voir sur la carte</string>
+    <string name="home_distance_duration">%1$s · %2$d min</string>
+    <string name="home_prices_title">Prix à moins de %1$d km</string>
+    <string name="home_prices_empty">Aucun prix disponible pour vos carburants dans ce rayon.</string>
+    <string name="home_prices_cheapest_at">Le moins cher : %1$s, %2$s</string>
+    <string name="home_prices_average" tools:ignore="PluralsCandidate">moy. sur %1$d</string>
+    <string name="home_vehicle_section">Mon véhicule</string>
+    <string name="home_no_vehicle">Ajoutez un véhicule pour voir le coût d\'un plein et vos prix.</string>
+    <string name="home_tile_vehicle">Véhicule actuel</string>
+    <string name="home_tile_full_tank">Plein à la plus proche</string>
+    <string name="home_tile_full_tank_detail">%1$d L, réservoir vide</string>
+    <string name="home_tile_range">Autonomie</string>
+    <string name="home_tile_consumption">%1$s L/100 km</string>
+    <string name="home_tile_saving">Économie possible</string>
+    <string name="home_tile_saving_detail">sur un plein, à la moins chère du rayon</string>
+    <string name="home_tile_saving_none">Déjà au meilleur prix</string>
+    <string name="home_tile_saving_none_detail">la plus proche est aussi la moins chère</string>
+
     <!-- Onboarding -->
     <string name="onboarding_progress" tools:ignore="PluralsCandidate">Étape %1$d sur %2$d</string>
     <string name="onboarding_start">Commencer</string>
@@ -80,8 +123,6 @@
     <string name="settings_title">Paramètres</string>
 
     <!-- Écrans provisoires (remplacés au fil des étapes) -->
-    <string name="home_greeting_anonymous">Bonjour</string>
-    <string name="home_coming_soon">Station la plus proche, prix des carburants et informations sur votre véhicule.</string>
     <string name="map_coming_soon">Carte des stations avec prix, filtres, favoris et recherche par ville.</string>
     <string name="map_coming_soon_station">La carte s\'ouvrira sur la station n° %1$d.</string>
     <string name="stations_coming_soon">Liste des stations autour de vous, avec filtres et rayon de recherche.</string>
@@ -94,4 +135,21 @@
     <string name="fuel_e10">SP95-E10</string>
     <string name="fuel_e85">Superéthanol E85</string>
     <string name="fuel_gplc">GPL</string>
+
+    <!-- Temps écoulé (pluriels) -->
+    <plurals name="time_minutes_ago">
+        <item quantity="one">il y a %d min</item>
+        <item quantity="many">il y a %d min</item>
+        <item quantity="other">il y a %d min</item>
+    </plurals>
+    <plurals name="time_hours_ago">
+        <item quantity="one">il y a %d h</item>
+        <item quantity="many">il y a %d h</item>
+        <item quantity="other">il y a %d h</item>
+    </plurals>
+    <plurals name="time_days_ago">
+        <item quantity="one">il y a %d jour</item>
+        <item quantity="many">il y a %d jours</item>
+        <item quantity="other">il y a %d jours</item>
+    </plurals>
 </resources>
