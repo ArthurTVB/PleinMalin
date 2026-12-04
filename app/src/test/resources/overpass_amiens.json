@@ -1,0 +1,60 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-04T15:31:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1547028654,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Esso",
+    "brand:wikidata": "Q867662",
+    "compressed_air": "yes",
+    "contact:city": "Amiens",
+    "contact:housenumber": "28",
+    "contact:postcode": "80000",
+    "contact:street": "Place Maréchal Foch",
+    "fuel:diesel": "yes",
+    "fuel:e10": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Esso Saint-Roch",
+    "opening_hours": "24/7",
+    "operator": "Certas Energy France",
+    "ref:FR:SIRET": "80863684901832",
+    "ref:FR:prix-carburants": "80000008",
+    "source": "Ministère de l'Economie, de l'Industrie et du Numérique - 08/04/2018"
+  }
+},
+{
+  "type": "node",
+  "id": 2536497796,
+  "tags": {
+    "amenity": "fuel",
+    "brand": "Total Access",
+    "brand:wikidata": "Q154037",
+    "brand:wikipedia": "fr:Total (entreprise)",
+    "compressed_air": "yes",
+    "fuel:GTL_diesel": "yes",
+    "fuel:diesel": "yes",
+    "fuel:e10": "yes",
+    "fuel:e85": "yes",
+    "fuel:octane_98": "yes",
+    "name": "Relais Amiens Port d'Aval",
+    "opening_hours": "24/7",
+    "operator": "Total",
+    "ref:FR:prix-carburants": "80000013",
+    "shop": "convenience;gas",
+    "source": "Ministère de l'Economie, de l'Industrie et du Numérique - 03/2020",
+    "vending": "fuel",
+    "vending_machine": "fuel",
+    "website": "https://store.totalenergies.fr/fr_FR/NF064409"
+  }
+}
+
+  ]
+}
