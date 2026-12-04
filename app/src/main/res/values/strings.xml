@@ -1,3 +1,16 @@
 <resources>
     <string name="app_name">PleinMalin</string>
+
+    <!-- Écran temporaire (remplacé par la navigation à l'étape suivante) -->
+    <string name="welcome_title">Bienvenue sur PleinMalin</string>
+    <string name="welcome_subtitle">Trouvez le carburant le moins cher autour de vous.</string>
+    <string name="welcome_fuels">Carburants suivis</string>
+
+    <!-- Noms des carburants (codes des étiquettes européennes) -->
+    <string name="fuel_gazole">Gazole</string>
+    <string name="fuel_sp95">SP95</string>
+    <string name="fuel_sp98">SP98</string>
+    <string name="fuel_e10">SP95-E10</string>
+    <string name="fuel_e85">Superéthanol E85</string>
+    <string name="fuel_gplc">GPL</string>
 </resources>

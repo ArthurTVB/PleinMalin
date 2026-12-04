@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.PleinMalin" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- Thème de la fenêtre avant l'affichage de Compose : fond blanc, pas de barre d'action -->
+    <style name="Theme.PleinMalin" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
 </resources>
