@@ -53,6 +53,22 @@ class OverpassBrandRepositoryTest {
     }
 
     @Test
+    fun retriesLaterWhenEveryServerIsBusy() = runTest {
+        var attempts = 0
+        val flaky = FakeApi { if (++attempts < 3) throw IOException("502 at capacity") else esso }
+        val dao = FakeBrandDao()
+        OverpassBrandRepository(listOf(flaky), dao).fetchMissingBrands(bounds, listOf(10))
+        assertEquals(3, flaky.calls)                     // 3 séries d'essais (pauses simulées par runTest)
+        assertEquals("Esso", dao.rows.getValue(10).name)
+    }
+
+    @Test(expected = IOException::class)
+    fun givesUpAfterTheLastRound() = runTest {
+        val down = FakeApi { throw IOException("502") }
+        OverpassBrandRepository(listOf(down), FakeBrandDao()).fetchMissingBrands(bounds, listOf(10))
+    }
+
+    @Test
     fun doesNotQueryAgainWhenEverythingIsKnown() = runTest {
         val dao = FakeBrandDao()
         val api = FakeApi { esso }
