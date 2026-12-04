@@ -54,6 +54,64 @@
     <string name="home_tile_saving_none">Déjà au meilleur prix</string>
     <string name="home_tile_saving_none_detail">la plus proche est aussi la moins chère</string>
 
+    <string name="close">Fermer</string>
+    <string name="station_automate">Automate 24/24</string>
+    <string name="station_highway">Autoroute</string>
+
+    <!-- Carte -->
+    <string name="map_search_hint">Rechercher une ville</string>
+    <string name="map_search_clear">Effacer la recherche</string>
+    <string name="map_search_no_result">Aucune ville trouvée</string>
+    <string name="map_search_area">Rechercher dans cette zone</string>
+    <string name="map_loading">Chargement des stations…</string>
+    <string name="map_zoom_in">Zoomez pour afficher les stations</string>
+    <string name="map_no_favorites">Aucune station favorite pour l\'instant</string>
+    <string name="map_show_favorites">Afficher uniquement les favoris</string>
+    <string name="map_show_all">Afficher toutes les stations</string>
+    <string name="map_recenter">Me localiser</string>
+    <string name="map_location_denied">Localisation refusée : cherchez une ville avec la barre de recherche.</string>
+    <string name="map_your_position">Votre position</string>
+    <string name="map_marker_description">%1$s, %2$s euros le litre</string>
+    <string name="map_cluster_description">Groupe de %1$d stations, toucher pour zoomer</string>
+    <string name="map_cluster_from">dès %1$s</string>
+    <string name="map_navigate_with">Itinéraire avec…</string>
+    <string name="map_no_navigation_app">Aucune application de navigation installée.</string>
+    <string name="map_go_there">Y aller</string>
+    <string name="map_favorite_add">Favori</string>
+    <string name="map_favorite_remove">Retirer</string>
+    <string name="map_costs_title">Pour votre véhicule</string>
+    <string name="map_cost_distance">Trajet</string>
+    <string name="map_cost_duration">%1$d min</string>
+    <string name="map_cost_trip">Coût trajet</string>
+    <string name="map_cost_trip_detail">carburant aller</string>
+    <string name="map_cost_full_tank">Plein</string>
+    <string name="map_costs_based_on">Calculé avec le %1$s à %2$s</string>
+    <string name="map_costs_no_vehicle">Ajoutez un véhicule pour calculer le plein et le trajet.</string>
+    <string name="map_costs_no_fuel">Cette station ne vend aucun carburant de votre véhicule.</string>
+    <string name="map_costs_no_location">Position inconnue : trajet non calculé.</string>
+    <string name="map_costs_approximate">Trajet estimé à vol d\'oiseau (itinéraire indisponible).</string>
+    <string name="map_prices_title">Prix des carburants</string>
+    <string name="map_prices_none">Aucun prix communiqué par cette station.</string>
+    <string name="map_shortage">Rupture</string>
+    <string name="map_services_title">Services</string>
+    <string name="map_hours_title">Horaires</string>
+    <string name="map_hours_automate">Carburant disponible 24 h/24 par carte bancaire (automate).</string>
+    <string name="map_hours_unknown">Horaires non communiqués.</string>
+    <string name="map_hours_closed">Fermé</string>
+    <string name="map_hours_not_set">Non renseigné</string>
+    <string name="map_filters_title">Filtres</string>
+    <string name="map_filters_fuel">Carburant affiché</string>
+    <string name="map_filters_fuel_vehicle">Mon véhicule</string>
+    <string name="map_filters_price">Prix maximal</string>
+    <string name="map_filters_price_any">Pas de limite de prix</string>
+    <string name="map_filters_price_max">Jusqu\'à %1$s le litre</string>
+    <string name="map_filters_brands">Enseignes</string>
+    <string name="map_filters_brands_hint">Aucune enseigne sélectionnée = toutes les enseignes.</string>
+    <string name="map_filters_other_brands">Indépendants et autres</string>
+    <string name="map_filters_open_now">Ouvertes maintenant</string>
+    <string name="map_filters_reset">Réinitialiser</string>
+    <string name="map_filters_apply">Appliquer</string>
+
     <!-- Onboarding -->
     <string name="onboarding_progress" tools:ignore="PluralsCandidate">Étape %1$d sur %2$d</string>
     <string name="onboarding_start">Commencer</string>
@@ -123,8 +181,6 @@
     <string name="settings_title">Paramètres</string>
 
     <!-- Écrans provisoires (remplacés au fil des étapes) -->
-    <string name="map_coming_soon">Carte des stations avec prix, filtres, favoris et recherche par ville.</string>
-    <string name="map_coming_soon_station">La carte s\'ouvrira sur la station n° %1$d.</string>
     <string name="stations_coming_soon">Liste des stations autour de vous, avec filtres et rayon de recherche.</string>
     <string name="settings_coming_soon">Profil, enseigne favorite et préférences de recherche.</string>
 
