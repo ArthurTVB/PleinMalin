@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -11,7 +13,7 @@ android {
 
     defaultConfig {
         applicationId = "fr.unilasalle.pleinmalin"
-        minSdk = 28
+        minSdk = 28   // Android 9 : version minimum imposée par le sujet
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
@@ -34,18 +36,54 @@ android {
     buildFeatures {
         compose = true
     }
+    testOptions {
+        // Tests JUnit sur le PC : android.util.Log n'existe pas, ses appels ne font rien
+        unitTests.isReturnDefaultValues = true
+    }
 }
 
 dependencies {
+    // Compose + Material 3
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3)
+    // Barre de navigation en bas sur téléphone, rail latéral sur tablette (automatique)
+    implementation(libs.androidx.compose.material3.adaptive.navigation.suite)
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
+
+    // ViewModel, collecte des Flow selon le cycle de vie, navigation entre écrans
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.navigation.compose)
+
+    // Room : véhicules, stations favorites, cache hors-ligne des stations
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    // DataStore : profil (prénom, enseigne favorite...) et réglages
+    implementation(libs.androidx.datastore.preferences)
+
+    // Retrofit + kotlinx.serialization : API prix carburants, Overpass, géocodage, itinéraire
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.serialization)
+    implementation(libs.kotlinx.serialization.json)
+
+    // MapLibre : carte libre sans clé d'API (tuiles OpenFreeMap)
+    implementation(libs.maplibre.compose)
+    // Position de l'utilisateur (Fused Location Provider) + extension coroutines (await)
+    implementation(libs.play.services.location)
+    implementation(libs.kotlinx.coroutines.play.services)
+    // Haze : flou d'arrière-plan "verre dépoli" (repli en transparence avant Android 12)
+    implementation(libs.haze.blur)
+
+    // Tests unitaires (ViewModel, mappers, calculs)
     testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    // Tests d'interface
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.androidx.espresso.core)

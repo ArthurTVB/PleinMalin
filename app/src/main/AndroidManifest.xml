@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Appels aux API (prix des carburants, enseignes, géocodage, itinéraire) et tuiles de carte -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Savoir si le réseau est disponible pour basculer sur le cache hors-ligne -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Position de l'utilisateur : demandée à l'exécution, au moment où elle est utile -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <application
         android:allowBackup="true"
@@ -14,7 +21,6 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
-            android:label="@string/app_name"
             android:theme="@style/Theme.PleinMalin"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>

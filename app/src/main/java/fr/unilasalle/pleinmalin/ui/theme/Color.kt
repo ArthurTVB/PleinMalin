@@ -2,10 +2,25 @@ package fr.unilasalle.pleinmalin.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// --- Identité PleinMalin : blanc dominant, touches de rouge ---
+val BrandRed = Color(0xFFE30613)
+val BrandRedDark = Color(0xFFB0000E)
+val BrandRedLight = Color(0xFFFFE3E4)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+// --- Neutres ---
+val Background = Color(0xFFF5F5F7)   // gris très clair : fait ressortir les cartes blanches
+val SurfaceWhite = Color(0xFFFFFFFF)
+val SurfaceVariant = Color(0xFFF0F0F3)
+val TextPrimary = Color(0xFF1C1C1E)
+val TextSecondary = Color(0xFF6E6E73)
+val Outline = Color(0xFFD9D9DE)
+
+// --- États ---
+val SuccessGreen = Color(0xFF1E9E4A)   // station ouverte, prix bas
+val WarningOrange = Color(0xFFF29100)  // prix ancien
+val ErrorRed = Color(0xFFC62828)
+
+// --- Effet verre : blanc translucide + liseré clair ---
+val GlassWhite = Color(0xB3FFFFFF)        // 70 % d'opacité
+val GlassWhiteStrong = Color(0xE6FFFFFF)  // 90 % : repli quand le flou n'est pas disponible
+val GlassBorder = Color(0x99FFFFFF)
