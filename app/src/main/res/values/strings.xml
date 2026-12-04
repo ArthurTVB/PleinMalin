@@ -1,6 +1,76 @@
-<resources>
+<!-- tools:locale : textes en français (vérification orthographique de lint) -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="fr">
     <string name="app_name">PleinMalin</string>
     <string name="back">Retour</string>
+    <string name="cancel">Annuler</string>
+    <string name="save">Enregistrer</string>
+
+    <!-- Unités et valeurs -->
+    <string name="unit_liters">L</string>
+    <string name="unit_l_per_100">L/100 km</string>
+    <string name="value_liters">%1$d L</string>
+    <string name="value_km">%1$d km</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_progress" tools:ignore="PluralsCandidate">Étape %1$d sur %2$d</string>
+    <string name="onboarding_start">Commencer</string>
+    <string name="onboarding_next">Continuer</string>
+    <string name="onboarding_save_error">Impossible d\'enregistrer vos informations. Réessayez.</string>
+    <string name="onboarding_welcome_title">Bienvenue sur PleinMalin</string>
+    <string name="onboarding_welcome_subtitle">Le carburant le moins cher autour de vous, adapté à votre véhicule.</string>
+    <string name="onboarding_feature_map">Les prix de toutes les stations sur une carte</string>
+    <string name="onboarding_feature_vehicle">Le coût du plein calculé pour votre véhicule</string>
+    <string name="onboarding_feature_route">Le coût et la durée du trajet jusqu\'à la station</string>
+    <string name="onboarding_name_title">Comment vous appelez-vous ?</string>
+    <string name="onboarding_name_subtitle">Votre prénom reste sur votre téléphone, il sert seulement à vous accueillir.</string>
+    <string name="onboarding_name_label">Prénom</string>
+    <string name="onboarding_name_error">Indiquez votre prénom pour continuer</string>
+    <string name="onboarding_vehicle_title">Votre véhicule</string>
+    <string name="onboarding_vehicle_subtitle">Ces informations servent à afficher le bon prix et à calculer le coût d\'un plein. Vous pourrez ajouter d\'autres véhicules ensuite.</string>
+    <string name="onboarding_brand_title">Votre enseigne préférée</string>
+    <string name="onboarding_brand_subtitle">Ses stations seront mises en avant. Vous pourrez la changer dans les paramètres.</string>
+    <string name="onboarding_brand_none">Pas de préférence</string>
+    <string name="onboarding_location_title">Les stations autour de vous</string>
+    <string name="onboarding_location_subtitle">Autorisez l\'accès à votre position pour trouver la station la plus proche et calculer le trajet. Sans cela, vous pourrez toujours chercher une ville.</string>
+    <string name="onboarding_location_allow">Autoriser la localisation</string>
+    <string name="onboarding_location_later">Plus tard</string>
+
+    <!-- Formulaire véhicule -->
+    <string name="vehicle_name_label">Nom du véhicule (ex. Megane)</string>
+    <string name="vehicle_error_name">Donnez un nom à votre véhicule</string>
+    <string name="vehicle_error_name_length" tools:ignore="PluralsCandidate">%1$d caractères maximum</string>
+    <string name="vehicle_fuels_title">Carburants</string>
+    <string name="vehicle_fuels_hint">Touchez les carburants acceptés par ordre de préférence : le n° 1 sera utilisé en priorité.</string>
+    <string name="vehicle_error_fuel">Choisissez au moins un carburant</string>
+    <string name="vehicle_tank_label">Réservoir</string>
+    <string name="vehicle_error_tank">Entre 10 et 200 L</string>
+    <string name="vehicle_consumption_label">Consommation</string>
+    <string name="vehicle_error_consumption">Entre 1 et 40 L/100 km</string>
+    <string name="vehicle_range">Autonomie estimée : %1$d km</string>
+
+    <!-- Mes véhicules -->
+    <string name="vehicles_title">Mes véhicules</string>
+    <string name="vehicles_current_hint">Le véhicule actuel sert de référence pour les prix et les calculs.</string>
+    <string name="vehicles_current">Véhicule actuel</string>
+    <string name="vehicles_add">Ajouter un véhicule</string>
+    <string name="vehicles_edit">Modifier %1$s</string>
+    <string name="vehicles_delete">Supprimer %1$s</string>
+    <string name="vehicles_tank">Réservoir</string>
+    <string name="vehicles_range">Autonomie</string>
+    <string name="vehicles_empty_title">Aucun véhicule</string>
+    <string name="vehicles_empty_message">Ajoutez votre véhicule pour voir les prix de vos carburants et le coût d\'un plein.</string>
+    <string name="vehicles_delete_title">Supprimer « %1$s » ?</string>
+    <string name="vehicles_delete_message">Ce véhicule sera définitivement supprimé.</string>
+    <string name="vehicles_delete_message_current">Ce véhicule sera définitivement supprimé. Un autre véhicule deviendra le véhicule actuel.</string>
+    <string name="vehicles_delete_confirm">Supprimer</string>
+
+    <!-- Éditeur de véhicule -->
+    <string name="vehicle_editor_add_title">Nouveau véhicule</string>
+    <string name="vehicle_editor_edit_title">Modifier le véhicule</string>
+    <string name="vehicle_editor_make_current">Utiliser comme véhicule actuel</string>
+    <string name="vehicle_editor_make_current_hint">Les prix et calculs de l\'application se baseront sur ce véhicule.</string>
+    <string name="vehicle_editor_save_error">Impossible d\'enregistrer le véhicule. Réessayez.</string>
+    <string name="vehicle_editor_not_found">Ce véhicule n\'existe plus.</string>
 
     <!-- Navigation principale -->
     <string name="nav_home">Accueil</string>
@@ -15,7 +85,6 @@
     <string name="map_coming_soon">Carte des stations avec prix, filtres, favoris et recherche par ville.</string>
     <string name="map_coming_soon_station">La carte s\'ouvrira sur la station n° %1$d.</string>
     <string name="stations_coming_soon">Liste des stations autour de vous, avec filtres et rayon de recherche.</string>
-    <string name="vehicles_coming_soon">Vos véhicules, leurs carburants et le véhicule actuel.</string>
     <string name="settings_coming_soon">Profil, enseigne favorite et préférences de recherche.</string>
 
     <!-- Noms des carburants (codes des étiquettes européennes) -->

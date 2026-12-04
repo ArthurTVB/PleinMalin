@@ -11,6 +11,8 @@ interface VehicleRepository {
     /** Le véhicule de référence (null tant qu'aucun véhicule n'est enregistré). */
     fun observeCurrentVehicle(): Flow<Vehicle?>
 
+    suspend fun getVehicle(id: Long): Vehicle?
+
     /** Ajoute un véhicule ; le premier devient automatiquement le véhicule actuel. */
     suspend fun add(draft: VehicleDraft, makeCurrent: Boolean = false): Long
 

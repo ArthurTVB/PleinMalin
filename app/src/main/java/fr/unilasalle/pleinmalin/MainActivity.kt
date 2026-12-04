@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import fr.unilasalle.pleinmalin.ui.PleinMalinApp
+import fr.unilasalle.pleinmalin.ui.PleinMalinRoot
 import fr.unilasalle.pleinmalin.ui.theme.PleinMalinTheme
 
 /**
@@ -17,7 +17,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             PleinMalinTheme {
-                PleinMalinApp()
+                PleinMalinRoot()
             }
         }
     }

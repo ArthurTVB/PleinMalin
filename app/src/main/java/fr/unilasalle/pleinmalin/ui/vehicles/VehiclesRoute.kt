@@ -1,38 +1,30 @@
 package fr.unilasalle.pleinmalin.ui.vehicles
 
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import fr.unilasalle.pleinmalin.R
-import fr.unilasalle.pleinmalin.ui.components.AppBackground
-import fr.unilasalle.pleinmalin.ui.components.ComingSoon
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 
-/** Mes véhicules (provisoire). */
 @Composable
 fun VehiclesRoute(
+    onAddClick: () -> Unit,
+    onEditClick: (Long) -> Unit,
     contentPadding: PaddingValues,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    viewModel: VehiclesViewModel = viewModel(factory = VehiclesViewModel.Factory)
 ) {
-    AppBackground(modifier = modifier) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .statusBarsPadding()
-                .padding(contentPadding)
-                .padding(16.dp),
-            contentAlignment = Alignment.Center
-        ) {
-            ComingSoon(
-                title = stringResource(R.string.nav_vehicles),
-                description = stringResource(R.string.vehicles_coming_soon)
-            )
-        }
-    }
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    VehiclesScreen(
+        uiState = uiState,
+        onAddClick = onAddClick,
+        onEditClick = onEditClick,
+        onSetCurrent = viewModel::onSetCurrent,
+        onDeleteRequest = viewModel::onDeleteRequest,
+        onDeleteConfirm = viewModel::onDeleteConfirm,
+        onDeleteDismiss = viewModel::onDeleteDismiss,
+        contentPadding = contentPadding,
+        modifier = modifier
+    )
 }

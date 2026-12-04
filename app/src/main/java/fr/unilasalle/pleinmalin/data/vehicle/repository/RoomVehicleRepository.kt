@@ -19,6 +19,8 @@ class RoomVehicleRepository(
 
     override fun observeCurrentVehicle(): Flow<Vehicle?> = dao.observeCurrent().map { it?.toVehicle() }
 
+    override suspend fun getVehicle(id: Long): Vehicle? = dao.getById(id)?.toVehicle()
+
     override suspend fun add(draft: VehicleDraft, makeCurrent: Boolean): Long =
         dao.insertWithCurrent(draft.toEntity(createdAt = clock()), makeCurrent)
 
