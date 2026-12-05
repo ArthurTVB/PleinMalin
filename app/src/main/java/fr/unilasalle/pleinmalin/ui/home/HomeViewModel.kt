@@ -1,5 +1,6 @@
 package fr.unilasalle.pleinmalin.ui.home
 
+import fr.unilasalle.pleinmalin.ui.common.LocationStatus
 import android.util.Log
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel

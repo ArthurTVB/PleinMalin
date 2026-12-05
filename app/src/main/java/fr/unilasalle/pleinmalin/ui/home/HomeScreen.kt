@@ -1,21 +1,19 @@
 package fr.unilasalle.pleinmalin.ui.home
 
+import fr.unilasalle.pleinmalin.ui.common.LocationStatus
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -28,10 +26,9 @@ import androidx.compose.ui.unit.dp
 import fr.unilasalle.pleinmalin.R
 import fr.unilasalle.pleinmalin.ui.components.AppBackground
 import fr.unilasalle.pleinmalin.ui.components.GlassIconButton
-import fr.unilasalle.pleinmalin.ui.components.GlassSurface
 import fr.unilasalle.pleinmalin.ui.components.InfoBanner
-import fr.unilasalle.pleinmalin.ui.components.PrimaryButton
-import fr.unilasalle.pleinmalin.ui.components.SecondaryButton
+import fr.unilasalle.pleinmalin.ui.components.LoadingCard
+import fr.unilasalle.pleinmalin.ui.components.MessageCard
 
 /** Largeur à partir de laquelle l'accueil passe sur deux colonnes (tablette). */
 private val TwoColumnsMinWidth = 840.dp
@@ -174,45 +171,6 @@ private fun ColumnScope.StationsSection(
             // Pas encore de données : premier téléchargement en cours
             uiState.refreshError == null -> LoadingCard(stringResource(R.string.home_loading_stations))
             else -> Unit   // échec sans cache : le bandeau d'erreur suffit
-        }
-    }
-}
-
-@Composable
-private fun LoadingCard(message: String) {
-    GlassSurface(modifier = Modifier.fillMaxWidth().height(160.dp)) {
-        Column(
-            modifier = Modifier.fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
-        ) {
-            CircularProgressIndicator()
-            Text(message, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(top = 12.dp))
-        }
-    }
-}
-
-@Composable
-private fun MessageCard(
-    title: String,
-    message: String,
-    primaryLabel: String,
-    onPrimary: () -> Unit,
-    secondaryLabel: String? = null,
-    onSecondary: () -> Unit = {}
-) {
-    GlassSurface(modifier = Modifier.fillMaxWidth()) {
-        Text(title, style = MaterialTheme.typography.titleMedium)
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp, bottom = 12.dp)
-        )
-        // FlowRow : les boutons passent à la ligne s'ils ne tiennent pas côte à côte
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            PrimaryButton(text = primaryLabel, onClick = onPrimary)
-            if (secondaryLabel != null) SecondaryButton(text = secondaryLabel, onClick = onSecondary)
         }
     }
 }
