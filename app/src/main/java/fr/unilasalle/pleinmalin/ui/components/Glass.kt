@@ -1,5 +1,6 @@
 package fr.unilasalle.pleinmalin.ui.components
 
+import android.os.Build
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -40,14 +41,20 @@ import fr.unilasalle.pleinmalin.ui.theme.GlassWhiteStrong
 val LocalHazeState = staticCompositionLocalOf<HazeState?> { null }
 
 /**
+ * Le flou d'arrière-plan (RenderEffect) n'existe qu'à partir d'Android 12.
+ * En dessous, le voile de repli de Haze laisse trop voir le contenu situé derrière les surfaces :
+ * on n'utilise donc pas Haze et les surfaces prennent un blanc presque opaque.
+ */
+private val BlurSupported: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+/**
  * Style "verre dépoli" : on floute ce qui est derrière puis on le voile de blanc.
- * Avant Android 12 le flou n'existe pas : Haze applique alors le voile de repli, plus opaque.
+ * Avant Android 12, ce style n'est pas utilisé : voir [BlurSupported].
  */
 private val GlassStyle = HazeBlurStyle {
     blurRadius(24.dp)
     backgroundColor(Background)
     colorEffects(listOf(HazeColorEffect.tint(GlassWhite)))
-    fallbackColorEffect(HazeColorEffect.tint(GlassWhiteStrong))
     noiseFactor(0.04f)
 }
 
@@ -67,7 +74,7 @@ fun GlassBackdrop(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .hazeSource(hazeState),
+                .then(if (BlurSupported) Modifier.hazeSource(hazeState) else Modifier),
             content = background
         )
         CompositionLocalProvider(LocalHazeState provides hazeState) {
@@ -90,7 +97,7 @@ fun GlassSurface(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val hazeState = LocalHazeState.current
-    val glass = if (hazeState != null) {
+    val glass = if (hazeState != null && BlurSupported) {
         Modifier.hazeBlur(input = HazeInput.Sources(hazeState), style = GlassStyle)
     } else {
         Modifier.background(GlassWhiteStrong)

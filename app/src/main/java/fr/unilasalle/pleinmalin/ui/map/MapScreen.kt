@@ -36,6 +36,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import fr.unilasalle.pleinmalin.R
+import fr.unilasalle.pleinmalin.ui.components.MessageCard
 import fr.unilasalle.pleinmalin.data.common.model.GeoPoint
 import fr.unilasalle.pleinmalin.data.geocoding.model.City
 import fr.unilasalle.pleinmalin.ui.components.GlassBackdrop
@@ -84,7 +85,8 @@ fun MapScreen(
     onRecenterClick: () -> Unit,
     onToggleFavorite: (Long, Boolean) -> Unit,
     onStationDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    mapSupported: Boolean = rememberMapSupported()
 ) {
     var showFilters by rememberSaveable { mutableStateOf(false) }
     val layoutDirection = LocalLayoutDirection.current
@@ -100,6 +102,10 @@ fun MapScreen(
     GlassBackdrop(
         modifier = modifier,
         background = {
+            if (!mapSupported) {
+                MapUnsupported(Modifier.padding(mapInsets))
+                return@GlassBackdrop
+            }
             MaplibreMap(
                 modifier = Modifier.fillMaxSize(),
                 state = mapState,
@@ -261,5 +267,19 @@ private fun InfoPill(text: String, showProgress: Boolean = false) {
             if (showProgress) CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
             Text(text, style = MaterialTheme.typography.labelLarge)
         }
+    }
+}
+
+/** Remplace la carte quand l'appareil ne peut pas l'afficher (OpenGL ES 3.0 absent). */
+@Composable
+private fun MapUnsupported(modifier: Modifier = Modifier) {
+    Box(
+        modifier = modifier.fillMaxSize().padding(24.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        MessageCard(
+            title = stringResource(R.string.map_unsupported_title),
+            message = stringResource(R.string.map_unsupported_message)
+        )
     }
 }
