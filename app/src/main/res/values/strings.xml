@@ -63,6 +63,8 @@
     <string name="map_search_clear">Effacer la recherche</string>
     <string name="map_search_no_result">Aucune ville trouvée</string>
     <string name="map_search_area">Rechercher dans cette zone</string>
+    <string name="map_unsupported_title">Carte indisponible sur cet appareil</string>
+    <string name="map_unsupported_message">La carte nécessite OpenGL ES 3.0, que cet appareil ne propose pas. L\'onglet Stations affiche toujours les prix autour de vous.</string>
     <string name="map_loading">Chargement des stations…</string>
     <string name="map_zoom_in">Zoomez pour afficher les stations</string>
     <string name="map_no_favorites">Aucune station favorite pour l\'instant</string>

@@ -77,6 +77,20 @@ L'émulateur se place par défaut en Californie, où il n'y a aucune station fra
 `Extended controls (…) > Location`, saisir par exemple **Lille** ou **Amiens** puis *Set location*,
 ou en ligne de commande : `adb emu geo fix 2.2957 49.8941` (longitude, latitude d'Amiens).
 
+### Astuce émulateur : la carte
+
+La carte (MapLibre) exige **OpenGL ES 3.0**, disponible sur pratiquement tous les téléphones Android 9 et plus.
+Certains émulateurs anciens (Android 9) n'exposent qu'OpenGL ES 2.0 : l'application affiche alors un message à la place de la carte.
+Pour l'activer : `Extended controls (…) > Settings > Advanced > OpenGL ES API level` = *Renderer maximum*, puis redémarrer l'émulateur.
+
+### Compatibilité testée
+
+| Version | Appareil | Résultat |
+|---|---|---|
+| Android 9 (API 28) | Émulateur Pixel 5 | Tous les écrans, 16 tests sur appareil ✔ (surfaces blanches opaques : le flou n'existe pas avant Android 12) |
+| Android 13 (API 33) | Émulateur Pixel 6 | Tous les écrans, 16 tests sur appareil ✔ |
+| Android 17 (API 37) | Émulateur Pixel 10 | Tous les écrans, 16 tests sur appareil ✔ |
+
 ---
 
 ## Tests

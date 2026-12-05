@@ -22,5 +22,5 @@ val ErrorRed = Color(0xFFC62828)
 
 // --- Effet verre : blanc translucide + liseré clair ---
 val GlassWhite = Color(0xB3FFFFFF)        // 70 % d'opacité
-val GlassWhiteStrong = Color(0xE6FFFFFF)  // 90 % : repli quand le flou n'est pas disponible
+val GlassWhiteStrong = Color(0xF5FFFFFF)  // 96 % : repli quand le flou n'est pas disponible (avant Android 12)
 val GlassBorder = Color(0x99FFFFFF)
