@@ -30,6 +30,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import fr.unilasalle.pleinmalin.R
 import fr.unilasalle.pleinmalin.ui.components.BrandBadge
+import fr.unilasalle.pleinmalin.ui.components.StationBrandBadge
 import fr.unilasalle.pleinmalin.ui.components.knownBrand
 import fr.unilasalle.pleinmalin.ui.components.stationTitle
 import fr.unilasalle.pleinmalin.ui.map.MapMarker
@@ -94,7 +95,7 @@ fun StationPriceMarker(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            BrandBadge(brand = item.station.knownBrand, size = 24.dp)
+            StationBrandBadge(item.station, size = 24.dp, wideLogo = true)
             item.price?.let { price ->
                 Text(
                     text = formatDecimal(price, 3),

@@ -14,11 +14,13 @@ import kotlinx.coroutines.delay
 /**
  * Enseignes via Overpass (OpenStreetMap), mises en cache dans Room pendant 30 jours.
  * @param apis serveur principal puis miroirs, essayés dans l'ordre
+ * @param logoRepository reçoit les identifiants Wikidata des marques trouvées (logos)
  * @param clock source de l'heure (remplaçable dans les tests)
  */
 class OverpassBrandRepository(
     private val apis: List<OverpassApi>,
     private val dao: BrandDao,
+    private val logoRepository: BrandLogoRepository? = null,
     private val clock: () -> Long = System::currentTimeMillis
 ) : BrandRepository {
 
@@ -38,6 +40,18 @@ class OverpassBrandRepository(
         // Stations absentes d'OSM : mémorisées "sans enseigne" pour ne pas les redemander
         val notFound = missing.filterNot { it in foundIds }.map { BrandEntity(it, null, null, now) }
         dao.upsertAll(found + notFound)
+
+        // Logos des marques trouvées : bonus, un échec ne remet pas en cause les enseignes
+        val wikidataIds = found.mapNotNull { it.wikidataId }.toSet()
+        if (logoRepository != null && wikidataIds.isNotEmpty()) {
+            try {
+                logoRepository.fetchMissingLogos(wikidataIds)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w(TAG, "Logos indisponibles", e)
+            }
+        }
     }
 
     override suspend fun getKnownBrandNames(): List<String> = dao.getAllBrandNames()

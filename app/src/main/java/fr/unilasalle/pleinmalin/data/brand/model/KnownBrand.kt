@@ -7,23 +7,25 @@ import java.text.Normalizer
  * OpenStreetMap utilise des noms variés ("Total Access", "Esso Express", "Super U"...) :
  * [fromName] les rattache à une enseigne connue pour les filtres et l'enseigne favorite.
  * @param keywords mots-clés en minuscules sans accents ; un mot seul doit commencer un mot du nom
+ * @param wikidataId identifiant Wikidata vérifié de la marque (pour son logo). OpenStreetMap contient
+ *   parfois un identifiant erroné : pour ces enseignes, celui-ci est prioritaire.
  */
-enum class KnownBrand(val displayName: String, private val keywords: List<String>) {
-    TOTALENERGIES("TotalEnergies", listOf("total")),
-    LECLERC("E.Leclerc", listOf("leclerc")),
-    INTERMARCHE("Intermarché", listOf("intermarche")),
-    CARREFOUR("Carrefour", listOf("carrefour")),
-    AUCHAN("Auchan", listOf("auchan")),
-    SYSTEME_U("Système U", listOf("systeme u", "super u", "hyper u", "u express", "station u", "magasins u")),
-    ESSO("Esso", listOf("esso")),
-    BP("BP", listOf("bp")),
-    SHELL("Shell", listOf("shell")),
-    AVIA("Avia", listOf("avia")),
-    ENI("Eni", listOf("eni", "agip")),
-    CASINO("Casino", listOf("casino", "geant")),
-    DYNEFF("Dyneff", listOf("dyneff")),
-    NETTO("Netto", listOf("netto")),
-    ELAN("Elan", listOf("elan"));
+enum class KnownBrand(val displayName: String, private val keywords: List<String>, val wikidataId: String? = null) {
+    TOTALENERGIES("TotalEnergies", listOf("total"), "Q154037"),
+    LECLERC("E.Leclerc", listOf("leclerc"), "Q1273376"),
+    INTERMARCHE("Intermarché", listOf("intermarche"), "Q3153200"),
+    CARREFOUR("Carrefour", listOf("carrefour"), "Q217599"),
+    AUCHAN("Auchan", listOf("auchan"), "Q758603"),
+    SYSTEME_U("Système U", listOf("systeme u", "super u", "hyper u", "u express", "station u", "magasins u"), "Q2529029"),
+    ESSO("Esso", listOf("esso"), "Q867662"),
+    BP("BP", listOf("bp"), "Q152057"),
+    SHELL("Shell", listOf("shell"), "Q110716465"),
+    AVIA("Avia", listOf("avia"), "Q300147"),
+    ENI("Eni", listOf("eni", "agip"), "Q565594"),
+    CASINO("Casino", listOf("casino", "geant"), "Q89029184"),
+    DYNEFF("Dyneff", listOf("dyneff"), "Q16630266"),
+    NETTO("Netto", listOf("netto"), "Q2720988"),
+    ELAN("Elan", listOf("elan"), "Q57980752");
 
     private fun matches(normalizedName: String, words: List<String>): Boolean = keywords.any { keyword ->
         if (' ' in keyword) {

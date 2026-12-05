@@ -22,6 +22,8 @@ class OverpassBrandRepositoryTest {
         override suspend fun getKnownStationIds(stationIds: List<Long>, since: Long) =
             stationIds.filter { id -> rows[id]?.let { it.fetchedAt >= since } == true }
         override suspend fun upsertAll(brands: List<BrandEntity>) = brands.forEach { rows[it.stationId] = it }
+        override suspend fun insertIgnoringExisting(brands: List<BrandEntity>) =
+            brands.forEach { rows.putIfAbsent(it.stationId, it) }
         override suspend fun getAllBrandNames() = rows.values.mapNotNull { it.name }.distinct()
     }
 
@@ -66,6 +68,17 @@ class OverpassBrandRepositoryTest {
     fun givesUpAfterTheLastRound() = runTest {
         val down = FakeApi { throw IOException("502") }
         OverpassBrandRepository(listOf(down), FakeBrandDao()).fetchMissingBrands(bounds, listOf(10))
+    }
+
+    @Test
+    fun foundBrandsTriggerTheirLogoLookup() = runTest {
+        val logos = fr.unilasalle.pleinmalin.fake.FakeBrandLogoRepository()
+        val withWikidata = OverpassResponseDto(listOf(
+            OverpassElementDto(1, mapOf("brand" to "Esso", "brand:wikidata" to "Q867662", "ref:FR:prix-carburants" to "10"))
+        ))
+        OverpassBrandRepository(listOf(FakeApi { withWikidata }), FakeBrandDao(), logoRepository = logos)
+            .fetchMissingBrands(bounds, listOf(10))
+        assertEquals(listOf(setOf("Q867662")), logos.requested)
     }
 
     @Test

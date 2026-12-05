@@ -51,7 +51,7 @@ class HomeViewModelTest {
         assertEquals(1L, state.nearest?.station?.id)
         assertEquals(4, state.nearest?.route?.durationMinutes)
         assertEquals(1.2, state.nearest!!.distanceKm, 0.0001)       // distance routière, pas à vol d'oiseau
-        assertEquals(92.45, state.nearest!!.fullTankCost!!, 0.001)   // 50 L × 1,849 €
+        assertEquals(92.45, state.nearest.fullTankCost!!, 0.001)   // 50 L × 1,849 €
         assertFalse(state.isRefreshing)
     }
 

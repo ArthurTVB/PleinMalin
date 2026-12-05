@@ -1,6 +1,8 @@
 package fr.unilasalle.pleinmalin.data.brand.local
 
 import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Upsert
 
@@ -13,6 +15,10 @@ interface BrandDao {
 
     @Upsert
     suspend fun upsertAll(brands: List<BrandEntity>)
+
+    /** Import des enseignes embarquées : une donnée plus récente venue d'Overpass est conservée. */
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertIgnoringExisting(brands: List<BrandEntity>)
 
     /** Toutes les enseignes connues, pour proposer les filtres et le choix d'enseigne favorite. */
     @Query("SELECT DISTINCT name FROM brands WHERE name IS NOT NULL ORDER BY name COLLATE NOCASE")

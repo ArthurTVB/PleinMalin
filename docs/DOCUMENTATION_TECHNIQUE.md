@@ -52,7 +52,7 @@ L'application s'inspire de Gasoil Now et de TotalEnergies Services pour les fonc
 | **Véhicules** | Plusieurs véhicules nommés ; plusieurs carburants par ordre de préférence ; véhicule actuel unique ; ajout, modification, suppression avec confirmation. |
 | **Paramètres** | Prénom, enseigne favorite, rayon par défaut, accès aux véhicules, relance de l'introduction, sources des données et licences. |
 
-**Transverses** : mode hors-ligne (cache Room), adaptation tablette (rail de navigation latéral, grilles multi-colonnes, deux colonnes sur l'accueil), accessibilité (descriptions des icônes, rôles *onglet*, *case d'option*, *interrupteur* pour TalkBack), mise en forme française des nombres.
+**Transverses** : vrais logos des enseignes, mode hors-ligne (cache Room), adaptation tablette (rail de navigation latéral, grilles multi-colonnes, deux colonnes sur l'accueil), accessibilité (descriptions des icônes, rôles *onglet*, *case d'option*, *interrupteur* pour TalkBack), mise en forme française des nombres.
 
 ---
 
@@ -134,11 +134,13 @@ sequenceDiagram
 ```
 
 - **Room est la source de vérité** : les écrans observent la base (`Flow`), le réseau ne fait que la mettre à jour. Sans réseau, les dernières stations restent affichées avec un bandeau « Données hors-ligne ».
-- Les **enseignes** sont cherchées *après* les prix, dans un scope applicatif, pour que l'écran n'attende jamais Overpass (lent et parfois saturé).
+- Les **enseignes** de toutes les stations françaises sont **embarquées** dans l'application (extrait OpenStreetMap de 7 609 stations, dossier `assets`) et importées dans Room au premier lancement (`BrandSeedLoader`) : elles s'affichent immédiatement, même hors-ligne.
+- Overpass ne sert plus qu'à compléter et rafraîchir (stations nouvelles, données de plus de 30 jours). Il est appelé *après* les prix, dans un scope applicatif, pour que l'écran n'attende jamais ce service lent et parfois saturé.
+- Les **logos** viennent de Wikidata (propriété P154) et de Wikimedia Commons ; ils sont eux aussi embarqués, puis complétés par une requête SPARQL pour une marque nouvelle.
 - Le cache est nettoyé au bout de 7 jours, **sauf les favoris** (table séparée).
 - **DataStore** stocke le petit état du profil (prénom, enseigne favorite, rayon, onboarding terminé), **Room** les données structurées (véhicules, favoris, stations, enseignes), conformément au raccourci du cours : « petit réglage → DataStore ; données métier structurées → Room ».
 
-Base Room `pleinmalin.db` (version 1) :
+Base Room `pleinmalin.db` (version 2, avec migration depuis la version 1) :
 
 | Table | Contenu |
 |---|---|
@@ -146,6 +148,7 @@ Base Room `pleinmalin.db` (version 1) :
 | `favorite_stations` | Identifiants des stations favorites |
 | `stations` | Cache des stations : position (indexée), adresse, prix (JSON), ruptures, services, horaires bruts |
 | `brands` | Enseigne de chaque station issue d'OpenStreetMap (y compris « introuvable », pour ne pas redemander) |
+| `brand_logos` | Logo de chaque marque : identifiant Wikidata → fichier Wikimedia Commons (ajoutée en version 2) |
 
 ### 3.5 Gestion des états
 
@@ -173,6 +176,7 @@ Base Room `pleinmalin.db` (version 1) :
 
 - **Jetpack Compose + Material 3**, palette claire unique (blanc dominant, rouge pour les actions), formes très arrondies.
 - **Verre dépoli** : `GlassBackdrop` / `GlassSurface` floutent ce qui est derrière avec Haze. La carte est rendue en TextureView pour pouvoir être floutée sous les commandes. Avant Android 12, un voile blanc presque opaque remplace le flou.
+- **Logos d'enseignes** chargés par Coil, partagés par toute l'interface via un `CompositionLocal` ; pastille arrondie plus large que haute pour que les logotypes en longueur restent lisibles ; sigle aux couleurs de la marque en attendant le chargement ou si le logo n'existe pas.
 - **Étiquettes carburant** aux formes et couleurs européennes : rond pour l'essence, carré pour le gazole, losange pour le GPL.
 - **Marqueurs de carte en Compose** posés aux coordonnées GPS (`placedAt`) : logo, prix coloré, favori, enseigne favorite. Le regroupement est calculé en Kotlin.
 
@@ -194,10 +198,11 @@ Base Room `pleinmalin.db` (version 1) :
 | MapLibre Compose + moteur OpenGL | 0.20.0 / 0.202610.0 | Carte vectorielle libre, native Compose, **sans clé d'API** (contrairement à Google Maps) |
 | Play Services Location | 21.4.0 | Position par le *Fused Location Provider* (GPS + Wi-Fi + réseau, rapide et économe) |
 | Haze (haze-blur) | 2.1.0 | Flou d'arrière-plan pour l'effet verre, avec repli automatique avant Android 12 |
+| Coil (compose, network-okhttp) | 3.3.0 | Chargement et cache (mémoire + disque) des logos ; réutilise le client HTTP de l'app, dont le User-Agent est exigé par Wikimedia |
 | JUnit 4, kotlinx-coroutines-test | 4.13.2 / 1.11.0 | Tests unitaires des ViewModels et des `Flow` |
 | Compose UI Test, AndroidX Test | BOM / 1.3.0 | Tests d'interface et tests Room sur appareil |
 
-Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont des pastilles aux couleurs des marques (pas de ressources sous droits), et les icônes sont des vecteurs Material intégrés.
+Les icônes de l'interface sont des vecteurs Material intégrés ; seuls les logos d'enseignes sont des images téléchargées.
 
 ---
 
@@ -209,6 +214,8 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 | **Overpass** (OpenStreetMap) | `GET https://overpass-api.de/api/interpreter?data=…` (+ 2 miroirs) | Enseigne de chaque station |
 | **Géoplateforme IGN** | `GET https://data.geopf.fr/geocodage/search?q=…&type=municipality` | Recherche de ville |
 | **OSRM** | `GET https://router.project-osrm.org/route/v1/driving/{lon,lat;lon,lat}?overview=false` | Distance et durée en voiture |
+| **Wikidata SPARQL** | `GET https://query.wikidata.org/sparql?query=SELECT ?item ?logo …wdt:P154…` | Logo des marques nouvelles |
+| **Wikimedia Commons** | `https://commons.wikimedia.org/wiki/Special:FilePath/<fichier>?width=128` | Image du logo (vignette PNG, même pour un SVG) |
 | **OpenFreeMap** | `https://tiles.openfreemap.org/styles/positron` | Style et tuiles de la carte |
 
 ### Détails importants
@@ -220,6 +227,7 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 - **Champ `select`** : seuls les champs utiles sont demandés, pour une réponse plus légère.
 - **Lien entre les deux sources** : l'API officielle ne fournit pas l'enseigne. Dans OpenStreetMap, les stations portent le tag `ref:FR:prix-carburants`, qui contient l'identifiant officiel de la station, et le tag `brand`. Le rapprochement se fait sur cet identifiant. Un même élément OSM peut porter plusieurs identifiants séparés par `;`.
 - **Horaires** : le champ `horaires` est un *texte* contenant du JSON. Le créneau d'un jour peut être un objet ou une liste (pause de midi). Il est relu par `parseOpeningHours`, qui gère aussi les créneaux passant minuit.
+- **Logos** : l'identifiant Wikidata saisi dans OpenStreetMap est parfois faux (une station Esso portait celui de BP). Pour les 15 grandes enseignes, un identifiant vérifié (`KnownBrand.wikidataId`) est donc prioritaire.
 - **Guidage** : il n'utilise aucune API. Un intent `geo:` ouvre l'application GPS choisie par l'utilisateur.
 
 ---
@@ -230,7 +238,8 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 |---|---|
 | Pas de réseau / délai dépassé | Le cache reste affiché, avec un bandeau « Données hors-ligne » et un bouton Réessayer. Les exceptions sont traduites en messages lisibles (`ErrorMapper`). |
 | Serveur en erreur, JSON inattendu | DTO tolérants (`ignoreUnknownKeys`, champs facultatifs). Une donnée illisible (prix nul, date invalide, horaires corrompus) est ignorée sans planter. |
-| Overpass saturé (502) | Trois serveurs essayés à la suite, nouvelles tentatives après 5 s puis 15 s, en arrière-plan. Sans enseigne, la station reste affichée avec une icône générique. |
+| Overpass saturé (502) ou muet | Enseignes déjà embarquées dans l'app ; pour les compléments, trois serveurs essayés à la suite avec 25 s maximum chacun, nouvelles tentatives après 5 s puis 15 s, en arrière-plan. Sans enseigne, la station reste affichée avec une icône générique. |
+| Logo introuvable ou image indisponible | Sigle aux couleurs de la marque (ex. Carrefour et Système U, dont les logos ne sont pas sur Wikimedia Commons). |
 | OSRM indisponible | Estimation : distance à vol d'oiseau × 1,3 à 50 km/h, signalée comme approximative. |
 | Localisation refusée | Explication et bouton d'autorisation. Recherche de ville possible sur la carte. Une permission accordée ensuite dans les réglages est détectée au retour sur l'écran. |
 | Position introuvable (GPS coupé, intérieur) | Délai maximal de 10 s, repli sur la dernière position connue, puis message avec bouton Réessayer. |
@@ -245,15 +254,15 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 
 ## 7. Tests et qualité
 
-- **111 tests unitaires** (JVM) :
+- **117 tests unitaires** (JVM) :
   - mappers testés sur de **vraies réponses enregistrées** des API (`src/test/resources`) ;
   - horaires (pause de midi, après minuit, jour fermé), calculs de coût, regroupement et niveaux de prix, filtres, tris ;
-  - repositories (pagination, serveurs de secours, nouvelles tentatives, repli d'itinéraire) ;
+  - repositories (pagination, serveurs de secours, nouvelles tentatives, repli d'itinéraire, logos Wikidata) ;
   - **tous les ViewModels**, avec de faux repositories en mémoire (`test/.../fake`).
-- **15 tests sur appareil** :
+- **16 tests sur appareil** :
   - navigation entre onglets et vers les paramètres ;
   - écrans d'onboarding, d'accueil, de liste, de fiche station et de paramètres pilotés par des états de test ;
-  - requêtes Room réelles sur une base en mémoire (jointures enseigne/favori, véhicule actuel, nettoyage du cache).
+  - requêtes Room réelles sur une base en mémoire (jointures enseigne/favori, véhicule actuel, nettoyage du cache, import des enseignes embarquées sans écraser une donnée plus récente).
 - **Lint** sans erreur à chaque PR ; les seuls avertissements signalent des versions plus récentes des bibliothèques, volontairement non adoptées pour garder des versions éprouvées.
 - **CI GitHub Actions** sur chaque PR (compilation, tests, lint) et **CD** sur tag (Release avec APK).
 - Chaque étape a été **testée à la main sur émulateur** avec des données réelles (Amiens, Lille), y compris le mode avion et le refus de permission.
@@ -264,22 +273,24 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 
 1. **Pas d'enseigne dans les données officielles.** L'API de l'État ne fournit ni la marque ni le logo. Solution : une deuxième source, OpenStreetMap via Overpass, reliée par le tag `ref:FR:prix-carburants`, et un rattachement des noms variés (« Total Access », « Super U », « Esso Express ») aux grandes enseignes (`KnownBrand`).
 
-2. **Overpass souvent saturé.** Pendant le développement, le serveur principal répondait régulièrement « 502 at capacity » et les miroirs étaient hors service. Les enseignes ont donc été rendues non bloquantes : chargement en arrière-plan, serveurs de secours, nouvelles tentatives espacées, cache de 30 jours, mémorisation des stations introuvables.
+2. **Overpass souvent saturé, puis muet.** Le serveur principal répondait régulièrement « 502 at capacity », puis plus du tout (requête bloquée jusqu'au délai maximal), et les miroirs étaient souvent en panne. Sur une installation neuve, les enseignes et donc les logos n'apparaissaient pas. Première réponse : enseignes non bloquantes (arrière-plan, serveurs de secours, nouvelles tentatives, cache de 30 jours). Solution finale : un **extrait OpenStreetMap des 7 609 stations françaises** est embarqué dans l'application et importé au premier lancement ; Overpass ne fait plus que compléter, avec un délai total court par serveur. L'extrait a lui-même été construit par un script qui interroge Overpass carreau par carreau, en réessayant sur plusieurs serveurs.
 
-3. **Format irrégulier des données.** Horaires en texte JSON, créneau seul ou liste, listes parfois nulles, prix aberrants. D'où des DTO tolérants et des mappers défensifs, testés sur de vraies réponses.
+3. **Logos des enseignes.** L'API officielle ne fournit ni enseigne ni logo, et il fallait éviter d'inclure des images sous droits dans le dépôt. Les logos sont donc récupérés depuis Wikidata et Wikimedia Commons. Deux pièges : des identifiants Wikidata erronés dans OpenStreetMap (corrigés par des identifiants vérifiés pour les grandes enseignes) et des logotypes très larges, illisibles dans un petit cercle (affichés dans une pastille plus large que haute). Carrefour et Système U n'ont pas de logo sur Commons : leur sigle coloré est conservé.
 
-4. **MapLibre Compose 0.20 (architecture native récente).** La bibliothèque n'embarque pas son moteur de rendu : l'application plantait au chargement de la carte (`UnsatisfiedLinkError`). Il a fallu ajouter le moteur OpenGL, puis découvrir que sa version doit être **strictement identique** à celle de l'interface native (`0.202610.0`) : une version voisine provoquait une erreur de symbole introuvable. La documentation étant rare, l'API a été étudiée directement dans les sources de la bibliothèque.
+4. **Format irrégulier des données.** Horaires en texte JSON, créneau seul ou liste, listes parfois nulles, prix aberrants. D'où des DTO tolérants et des mappers défensifs, testés sur de vraies réponses.
 
-5. **Localisation qui ne répondait jamais.** En mode « économie d'énergie », sans Wi-Fi ni antenne (cas de l'émulateur), la demande de position ne se terminait pas. Solution : GPS précis quand il est autorisé, réutilisation d'une position de moins d'une minute, délai maximal de 10 s et repli sur la dernière position connue.
+5. **MapLibre Compose 0.20 (architecture native récente).** La bibliothèque n'embarque pas son moteur de rendu : l'application plantait au chargement de la carte (`UnsatisfiedLinkError`). Il a fallu ajouter le moteur OpenGL, puis découvrir que sa version doit être **strictement identique** à celle de l'interface native (`0.202610.0`) : une version voisine provoquait une erreur de symbole introuvable. La documentation étant rare, l'API a été étudiée directement dans les sources de la bibliothèque.
 
-6. **Effet verre sur une carte.** Le flou ne peut capturer qu'une vue dessinée par Compose : la carte a été passée en TextureView pour être floutée sous les commandes.
+6. **Localisation qui ne répondait jamais.** En mode « économie d'énergie », sans Wi-Fi ni antenne (cas de l'émulateur), la demande de position ne se terminait pas. Solution : GPS précis quand il est autorisé, réutilisation d'une position de moins d'une minute, délai maximal de 10 s et repli sur la dernière position connue.
 
-7. **Bugs révélés par les tests.**
+7. **Effet verre sur une carte.** Le flou ne peut capturer qu'une vue dessinée par Compose : la carte a été passée en TextureView pour être floutée sous les commandes.
+
+8. **Bugs révélés par les tests.**
    - Découpage des prix en tiers incorrect (le prix du milieu sortait en rouge).
    - État de la carte figé tant que la carte n'avait pas signalé sa zone.
    - Introduction relancée depuis les paramètres qui reprenait à la dernière page et restait bloquée, car le ViewModel était rattaché à l'Activity. Corrigé par une remise à zéro à chaque nouvel affichage, sans perdre la progression en cas de rotation.
 
-8. **Environnement de test.** L'émulateur a parfois perdu son DNS après des passages en mode avion ; il a fallu le redémarrer avec des serveurs DNS explicites. Les tests sur appareil réinstallent l'application et effacent ses données, ce qui oblige à refaire l'onboarding avant chaque vérification manuelle.
+9. **Environnement de test.** L'émulateur a parfois perdu son DNS après des passages en mode avion ; il a fallu le redémarrer avec des serveurs DNS explicites. Les tests sur appareil réinstallent l'application et effacent ses données, ce qui oblige à refaire l'onboarding avant chaque vérification manuelle.
 
 ---
 
@@ -287,7 +298,7 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 
 - **Historique des prix** et graphique d'évolution par station, à partir des archives quotidiennes du même jeu de données.
 - **Alertes de prix** : notification quand le carburant passe sous un seuil dans une zone (WorkManager).
-- **Vrais logos d'enseignes**, par exemple via l'identifiant Wikidata déjà récupéré (`brand:wikidata`) et Wikimedia Commons.
+- **Mise à jour automatique de l'extrait d'enseignes embarqué** (tâche planifiée qui régénère `brands_fr.csv`), et logos de Carrefour et Système U depuis une source autorisée par ces marques.
 - **Regroupement plus fin** : la grille peut placer un groupe tout près d'une station isolée ; un algorithme par distance (ou le regroupement natif des sources GeoJSON de MapLibre) l'éviterait.
 - **Tri de la liste par coût total** : prix du plein + coût du trajet, pour savoir si une station plus éloignée vaut vraiment le détour.
 - **Mode sombre**, en dérivant la palette actuelle.
@@ -305,8 +316,8 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 | Plusieurs interfaces (≥ 3) | 8 écrans : onboarding, accueil, carte (+ fiche station), liste, véhicules, éditeur de véhicule, paramètres |
 | Navigation entre les écrans | Navigation Compose, routes typées, barre / rail adaptatifs |
 | Information communiquée entre écrans | `stationId` (accueil / liste → carte), `vehicleId` (véhicules → éditeur) |
-| Au moins un appel à une API | 5 services : prix des carburants, Overpass, IGN, OSRM, tuiles OpenFreeMap |
-| Base de données utile (Room) | 4 tables : véhicules, favoris, cache des stations, enseignes |
+| Au moins un appel à une API | 7 services : prix des carburants, Overpass, Wikidata, Wikimedia Commons, IGN, OSRM, tuiles OpenFreeMap |
+| Base de données utile (Room) | 5 tables : véhicules, favoris, cache des stations, enseignes, logos (avec migration de version) |
 | Interactions utilisateur | Favoris, formulaires (onboarding, véhicule, profil), filtres, recherche, tri, rayon |
 | Gestion des erreurs | Voir la section 6 |
 | Architecture cohérente | MVVM + UDF, couches présentation / données, repositories, injection manuelle |
@@ -315,4 +326,4 @@ Aucune bibliothèque d'images n'a été ajoutée : les logos d'enseignes sont de
 | Pas de blocage de l'interface | Coroutines ; Room et Retrofit exécutent leurs requêtes `suspend` hors du thread principal ; travail de fond sur `Dispatchers.IO` ; téléchargements en parallèle |
 | Code clair et commenté | Commentaires en français sur chaque classe et choix non évident |
 | Documentation | Ce document + [README](../README.md) |
-| Bonus : tests, README, CI | 111 tests unitaires, 15 tests sur appareil, CI/CD GitHub Actions |
+| Bonus : tests, README, CI | 117 tests unitaires, 16 tests sur appareil, CI/CD GitHub Actions |
