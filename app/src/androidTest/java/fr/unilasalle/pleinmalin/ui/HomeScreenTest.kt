@@ -1,5 +1,6 @@
 package fr.unilasalle.pleinmalin.ui
 
+import fr.unilasalle.pleinmalin.ui.common.LocationStatus
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.test.assertIsDisplayed
@@ -18,7 +19,6 @@ import fr.unilasalle.pleinmalin.data.station.model.Station
 import fr.unilasalle.pleinmalin.data.vehicle.model.Vehicle
 import fr.unilasalle.pleinmalin.ui.home.HomeScreen
 import fr.unilasalle.pleinmalin.ui.home.HomeUiState
-import fr.unilasalle.pleinmalin.ui.home.LocationStatus
 import fr.unilasalle.pleinmalin.ui.home.NearestStation
 import fr.unilasalle.pleinmalin.ui.theme.PleinMalinTheme
 import java.time.Instant

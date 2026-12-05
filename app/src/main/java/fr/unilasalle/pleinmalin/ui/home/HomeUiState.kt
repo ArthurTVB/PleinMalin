@@ -1,5 +1,6 @@
 package fr.unilasalle.pleinmalin.ui.home
 
+import fr.unilasalle.pleinmalin.ui.common.LocationStatus
 import androidx.annotation.StringRes
 import fr.unilasalle.pleinmalin.data.fuel.model.FuelType
 import fr.unilasalle.pleinmalin.data.routing.model.RouteEstimate
@@ -8,9 +9,6 @@ import fr.unilasalle.pleinmalin.data.station.model.OpenStatus
 import fr.unilasalle.pleinmalin.data.station.model.Station
 import fr.unilasalle.pleinmalin.data.vehicle.model.Vehicle
 import java.time.Instant
-
-/** Où en est la recherche de la position de l'utilisateur. */
-enum class LocationStatus { LOADING, AVAILABLE, PERMISSION_DENIED, UNAVAILABLE }
 
 /**
  * État de l'accueil.

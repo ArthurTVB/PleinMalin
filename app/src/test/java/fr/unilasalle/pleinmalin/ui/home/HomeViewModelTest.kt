@@ -1,5 +1,6 @@
 package fr.unilasalle.pleinmalin.ui.home
 
+import fr.unilasalle.pleinmalin.ui.common.LocationStatus
 import fr.unilasalle.pleinmalin.MainDispatcherRule
 import fr.unilasalle.pleinmalin.R
 import fr.unilasalle.pleinmalin.collectInBackground

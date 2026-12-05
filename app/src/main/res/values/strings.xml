@@ -112,6 +112,23 @@
     <string name="map_filters_reset">Réinitialiser</string>
     <string name="map_filters_apply">Appliquer</string>
 
+    <!-- Liste des stations -->
+    <string name="list_title">Stations autour de vous</string>
+    <string name="list_sort_price">Moins chères</string>
+    <string name="list_sort_distance">Plus proches</string>
+    <string name="list_sort_favorites">Favoris</string>
+    <string name="list_favorite">Station favorite</string>
+    <string name="list_full_tank">Plein</string>
+    <string name="list_distance">Distance</string>
+    <string name="list_go_there">Itinéraire vers %1$s</string>
+    <string name="list_no_vehicle_fuel">Pas de carburant de votre véhicule</string>
+    <string name="list_permission_message">Autorisez l\'accès à votre position pour lister les stations autour de vous, ou cherchez une ville sur la carte.</string>
+    <string name="list_empty_title">Aucune station</string>
+    <string name="list_empty_message">Aucune station à moins de %1$d km. Essayez un rayon plus grand.</string>
+    <string name="list_empty_filtered">Aucune station ne correspond aux filtres à moins de %1$d km. Modifiez les filtres ou le rayon.</string>
+    <string name="list_no_favorites_title">Aucun favori</string>
+    <string name="list_no_favorites_message">Ajoutez des stations en favoris depuis leur fiche sur la carte pour les retrouver ici.</string>
+
     <!-- Onboarding -->
     <string name="onboarding_progress" tools:ignore="PluralsCandidate">Étape %1$d sur %2$d</string>
     <string name="onboarding_start">Commencer</string>
@@ -181,7 +198,6 @@
     <string name="settings_title">Paramètres</string>
 
     <!-- Écrans provisoires (remplacés au fil des étapes) -->
-    <string name="stations_coming_soon">Liste des stations autour de vous, avec filtres et rayon de recherche.</string>
     <string name="settings_coming_soon">Profil, enseigne favorite et préférences de recherche.</string>
 
     <!-- Noms des carburants (codes des étiquettes européennes) -->
@@ -191,6 +207,13 @@
     <string name="fuel_e10">SP95-E10</string>
     <string name="fuel_e85">Superéthanol E85</string>
     <string name="fuel_gplc">GPL</string>
+
+    <!-- Nombre de stations (pluriel) -->
+    <plurals name="list_count">
+        <item quantity="one">%d station</item>
+        <item quantity="many">%d stations</item>
+        <item quantity="other">%d stations</item>
+    </plurals>
 
     <!-- Temps écoulé (pluriels) -->
     <plurals name="time_minutes_ago">

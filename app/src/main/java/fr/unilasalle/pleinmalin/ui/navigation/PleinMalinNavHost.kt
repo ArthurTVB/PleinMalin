@@ -47,7 +47,9 @@ fun PleinMalinNavHost(
         }
         composable<Destination.StationList> {
             StationListRoute(
+                // Information transmise entre écrans : la station touchée s'ouvre sur la carte
                 onStationClick = { stationId -> navController.navigateToStationOnMap(stationId) },
+                onOpenMap = { navController.navigateToTab(TopLevelDestination.MAP) },
                 contentPadding = contentPadding
             )
         }
