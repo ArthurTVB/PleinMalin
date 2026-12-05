@@ -8,6 +8,7 @@ import fr.unilasalle.pleinmalin.data.fuel.model.FuelType
 import fr.unilasalle.pleinmalin.data.vehicle.model.Vehicle
 import fr.unilasalle.pleinmalin.fake.FakeGeocodingRepository
 import fr.unilasalle.pleinmalin.fake.FakeLocationRepository
+import fr.unilasalle.pleinmalin.fake.FakeProfileRepository
 import fr.unilasalle.pleinmalin.fake.FakeRouteRepository
 import fr.unilasalle.pleinmalin.fake.FakeStationRepository
 import fr.unilasalle.pleinmalin.fake.FakeVehicleRepository
@@ -37,11 +38,12 @@ class MapViewModelTest {
     private val vehicles = FakeVehicleRepository(listOf(Vehicle(1, "Megane", listOf(FuelType.E10), 50, 6.0, isCurrent = true)))
     private val location = FakeLocationRepository()
     private val geocoding = FakeGeocodingRepository()
+    private val profiles = FakeProfileRepository()
 
     private val amiensView = MapViewport(GeoBounds(49.85, 2.25, 49.94, 2.34), zoom = 13.0)
 
     private fun viewModel(initialStationId: Long? = null) = MapViewModel(
-        initialStationId, stations, vehicles, location, geocoding, FakeRouteRepository(),
+        initialStationId, stations, vehicles, location, geocoding, FakeRouteRepository(), profiles,
         clock = { Instant.parse("2026-12-07T10:00:00Z") }, zone = ZoneOffset.UTC
     )
 
