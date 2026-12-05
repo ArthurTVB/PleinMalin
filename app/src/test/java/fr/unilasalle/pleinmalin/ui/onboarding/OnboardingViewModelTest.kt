@@ -109,6 +109,28 @@ class OnboardingViewModelTest {
     }
 
     @Test
+    fun restartAfterCompletionStartsAgainFromTheFirstPagePrefilled() = runTest {
+        val vm = viewModel()
+        vm.fillUntilLocation()
+        vm.finish()
+        assertTrue(profiles.profile.value.onboardingCompleted)
+
+        // Relancé depuis les paramètres : même instance de ViewModel (portée Activity)
+        profiles.setOnboardingCompleted(false)
+        vm.restart()
+        val state = vm.uiState.value
+        assertEquals(OnboardingStep.WELCOME, state.step)
+        assertFalse(state.isSaving)
+        assertEquals("Camille", state.firstName)
+        assertEquals(vehicles.vehicles.value.single().id, state.existingVehicleId)
+
+        repeat(4) { vm.onNext() }
+        vm.finish()   // ne doit pas rester bloqué ni créer de second véhicule
+        assertTrue(profiles.profile.value.onboardingCompleted)
+        assertEquals(1, vehicles.vehicles.value.size)
+    }
+
+    @Test
     fun backGoesToThePreviousPageButNotBeforeTheFirst() {
         val vm = viewModel()
         vm.onBack()

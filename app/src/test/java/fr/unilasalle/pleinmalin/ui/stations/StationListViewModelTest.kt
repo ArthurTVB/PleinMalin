@@ -75,6 +75,14 @@ class StationListViewModelTest {
     }
 
     @Test
+    fun favoriteBrandComesFromTheProfile() = runTest {
+        profiles.profile.value = profiles.profile.value.copy(favoriteBrand = "ESSO")
+        val vm = viewModel()
+        collectInBackground(vm.uiState)
+        assertEquals(fr.unilasalle.pleinmalin.data.brand.model.KnownBrand.ESSO, vm.uiState.value.favoriteBrand)
+    }
+
+    @Test
     fun deniedPermission() = runTest {
         location.permissionGranted = false
         val vm = viewModel()

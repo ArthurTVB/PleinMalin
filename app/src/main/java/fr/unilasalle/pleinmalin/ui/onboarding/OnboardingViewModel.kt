@@ -36,6 +36,16 @@ class OnboardingViewModel(
         prefillFromExistingData()
     }
 
+    /**
+     * Nouvel affichage de l'onboarding (ex. relancé depuis les paramètres).
+     * Le ViewModel vit aussi longtemps que l'Activity : sans cette remise à zéro, il reprendrait
+     * à la dernière page de la fois précédente, encore marqué "en cours d'enregistrement".
+     */
+    fun restart() {
+        _uiState.value = OnboardingUiState()
+        prefillFromExistingData()
+    }
+
     /** Onboarding relancé depuis les paramètres : on repart des valeurs déjà enregistrées. */
     private fun prefillFromExistingData() {
         viewModelScope.launch {

@@ -55,7 +55,7 @@ class PleinMalinAppTest {
     @Test
     fun settingsOpensFromHomeAndBackReturnsHome() {
         rule.onNodeWithContentDescription(text(R.string.settings_title)).performClick()
-        rule.onNodeWithText(text(R.string.settings_coming_soon)).assertIsDisplayed()
+        rule.onNodeWithText(text(R.string.settings_profile)).assertIsDisplayed()
 
         rule.onNodeWithContentDescription(text(R.string.back)).performClick()
         rule.onNodeWithText(text(R.string.home_subtitle)).assertIsDisplayed()

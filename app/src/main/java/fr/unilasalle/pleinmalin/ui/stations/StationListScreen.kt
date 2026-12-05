@@ -45,6 +45,7 @@ import fr.unilasalle.pleinmalin.ui.components.GlassIconButton
 import fr.unilasalle.pleinmalin.ui.components.InfoBanner
 import fr.unilasalle.pleinmalin.ui.components.LoadingCard
 import fr.unilasalle.pleinmalin.ui.components.MessageCard
+import fr.unilasalle.pleinmalin.ui.components.knownBrand
 import fr.unilasalle.pleinmalin.ui.map.MapFilters
 import fr.unilasalle.pleinmalin.ui.map.components.FiltersSheet
 
@@ -115,6 +116,7 @@ fun StationListScreen(
                     StationListCard(
                         item = item,
                         now = uiState.now,
+                        isFavoriteBrand = uiState.favoriteBrand != null && item.station.knownBrand == uiState.favoriteBrand,
                         onClick = { onStationClick(item.station.id) },
                         modifier = Modifier.animateItem()
                     )

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import fr.unilasalle.pleinmalin.data.brand.model.KnownBrand
 import fr.unilasalle.pleinmalin.data.common.model.GeoPoint
 import fr.unilasalle.pleinmalin.data.location.model.LocationPermissionException
 import fr.unilasalle.pleinmalin.data.location.repository.LocationRepository
@@ -31,6 +32,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -59,6 +61,9 @@ class StationListViewModel(
     private val vehicle = vehicleRepository.observeCurrentVehicle()
     private var refreshJob: Job? = null
 
+    private val favoriteBrand: Flow<KnownBrand?> =
+        profileRepository.observeProfile().map { KnownBrand.fromStoredName(it.favoriteBrand) }
+
     private val radius: Flow<Int> =
         combine(radiusOverride, profileRepository.observeProfile()) { override, profile -> override ?: profile.searchRadiusKm }
 
@@ -77,8 +82,9 @@ class StationListViewModel(
             combine(locationStatus, location, radius, sort, filters, ::ListInputs),
             vehicle,
             stations,
-            combine(isRefreshing, refreshError, ::Pair)
-        ) { inputs, currentVehicle, list, (refreshing, error) ->
+            combine(isRefreshing, refreshError, ::Pair),
+            favoriteBrand
+        ) { inputs, currentVehicle, list, (refreshing, error), brand ->
             val now = clock()
             StationListUiState(
                 locationStatus = inputs.status,
@@ -86,6 +92,7 @@ class StationListViewModel(
                 radiusKm = inputs.radiusKm,
                 filters = inputs.filters,
                 vehicle = currentVehicle,
+                favoriteBrand = brand,
                 items = list?.let {
                     buildListItems(it, inputs.location, currentVehicle, inputs.filters, inputs.sort, now.atZone(zone).toLocalDateTime())
                 }.orEmpty(),

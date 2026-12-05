@@ -65,7 +65,10 @@ fun PleinMalinNavHost(
             VehicleEditorRoute(onClose = dropUnlessResumed { navController.popBackStack() })
         }
         composable<Destination.Settings> {
-            SettingsRoute(onBackClick = dropUnlessResumed { navController.popBackStack() })
+            SettingsRoute(
+                onBackClick = dropUnlessResumed { navController.popBackStack() },
+                onManageVehicles = { navController.navigateToTab(TopLevelDestination.VEHICLES) }
+            )
         }
     }
 }

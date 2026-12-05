@@ -1,6 +1,7 @@
 package fr.unilasalle.pleinmalin.ui.stations
 
 import androidx.annotation.StringRes
+import fr.unilasalle.pleinmalin.data.brand.model.KnownBrand
 import fr.unilasalle.pleinmalin.data.fuel.model.FuelType
 import fr.unilasalle.pleinmalin.data.station.model.OpenStatus
 import fr.unilasalle.pleinmalin.data.station.model.Station
@@ -33,6 +34,8 @@ data class StationListUiState(
     val radiusKm: Int = 10,
     val filters: MapFilters = MapFilters(),
     val vehicle: Vehicle? = null,
+    /** Enseigne favorite du profil : ses stations portent une pastille */
+    val favoriteBrand: KnownBrand? = null,
     val items: List<StationListItem> = emptyList(),
     val stationsLoaded: Boolean = false,
     val isRefreshing: Boolean = false,
