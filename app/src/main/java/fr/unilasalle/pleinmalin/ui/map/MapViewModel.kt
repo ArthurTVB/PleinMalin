@@ -9,6 +9,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.navigation.toRoute
 import fr.unilasalle.pleinmalin.R
+import fr.unilasalle.pleinmalin.data.brand.model.KnownBrand
 import fr.unilasalle.pleinmalin.data.common.model.GeoBounds
 import fr.unilasalle.pleinmalin.data.common.model.GeoPoint
 import fr.unilasalle.pleinmalin.data.fuel.util.FuelCost
@@ -16,6 +17,7 @@ import fr.unilasalle.pleinmalin.data.fuel.util.preferredFuelAt
 import fr.unilasalle.pleinmalin.data.geocoding.model.City
 import fr.unilasalle.pleinmalin.data.geocoding.repository.GeocodingRepository
 import fr.unilasalle.pleinmalin.data.location.repository.LocationRepository
+import fr.unilasalle.pleinmalin.data.profile.repository.ProfileRepository
 import fr.unilasalle.pleinmalin.data.routing.model.RouteEstimate
 import fr.unilasalle.pleinmalin.data.routing.repository.RouteRepository
 import fr.unilasalle.pleinmalin.data.station.model.Station
@@ -71,6 +73,7 @@ class MapViewModel(
     private val locationRepository: LocationRepository,
     private val geocodingRepository: GeocodingRepository,
     private val routeRepository: RouteRepository,
+    profileRepository: ProfileRepository,
     private val clock: () -> Instant = Instant::now,
     private val zone: ZoneId = ZoneId.systemDefault()
 ) : ViewModel() {
@@ -84,6 +87,7 @@ class MapViewModel(
     private val selectedId = MutableStateFlow<Long?>(null)
     private val search = MutableStateFlow(SearchState())
     private val vehicle = vehicleRepository.observeCurrentVehicle()
+    private val favoriteBrand = profileRepository.observeProfile().map { KnownBrand.fromStoredName(it.favoriteBrand) }
 
     /** Prochain arrêt de la carte : télécharger automatiquement (1er affichage, ville choisie). */
     private var autoLoadPending = true
@@ -131,12 +135,14 @@ class MapViewModel(
             combine(markers, vehicle, filters, favoritesOnly, ::MapInputs),
             combine(viewport, loadedArea, loadStatus, userLocation, ::Pair4),
             search,
-            selected
-        ) { inputs, (view, loaded, status, location), searchState, selection ->
+            selected,
+            favoriteBrand
+        ) { inputs, (view, loaded, status, location), searchState, selection, brand ->
             MapUiState(
                 markers = inputs.markers,
                 userLocation = location,
                 vehicle = inputs.vehicle,
+                favoriteBrand = brand,
                 filters = inputs.filters,
                 favoritesOnly = inputs.favoritesOnly,
                 showSearchAreaButton = view != null && !inputs.favoritesOnly && !status.isLoading &&
@@ -358,7 +364,8 @@ class MapViewModel(
                     vehicleRepository = container.vehicleRepository,
                     locationRepository = container.locationRepository,
                     geocodingRepository = container.geocodingRepository,
-                    routeRepository = container.routeRepository
+                    routeRepository = container.routeRepository,
+                    profileRepository = container.profileRepository
                 )
             }
         }

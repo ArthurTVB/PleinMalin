@@ -42,6 +42,7 @@ import fr.unilasalle.pleinmalin.ui.components.GlassBackdrop
 import fr.unilasalle.pleinmalin.ui.components.GlassIconButton
 import fr.unilasalle.pleinmalin.ui.components.GlassSurface
 import fr.unilasalle.pleinmalin.ui.components.PrimaryButton
+import fr.unilasalle.pleinmalin.ui.components.knownBrand
 import fr.unilasalle.pleinmalin.ui.map.components.ClusterBubble
 import fr.unilasalle.pleinmalin.ui.map.components.FiltersSheet
 import fr.unilasalle.pleinmalin.ui.map.components.MapSearchBar
@@ -116,6 +117,7 @@ fun MapScreen(
                             is MapMarker.StationMarker -> StationPriceMarker(
                                 item = marker.item,
                                 selected = marker.item.station.id == selectedId,
+                                isFavoriteBrand = uiState.favoriteBrand != null && marker.item.station.knownBrand == uiState.favoriteBrand,
                                 onClick = { onMarkerClick(marker.item.station.id) },
                                 modifier = Modifier.placedAt(marker.position.toPosition(), Alignment.BottomCenter)
                             )

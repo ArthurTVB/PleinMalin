@@ -66,6 +66,7 @@ private val PointerShape = GenericShape { size, _ ->
 fun StationPriceMarker(
     item: PricedStation,
     selected: Boolean,
+    isFavoriteBrand: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -82,7 +83,12 @@ fun StationPriceMarker(
             modifier = Modifier
                 .shadow(4.dp, CircleShape)
                 .background(Color.White, CircleShape)
-                .border(if (selected) 2.dp else 1.dp, if (selected) BrandRed else item.level.color().copy(alpha = 0.6f), CircleShape)
+                // Sélection ou enseigne favorite : bordure rouge pour ressortir parmi les autres
+                .border(
+                    width = if (selected || isFavoriteBrand) 2.dp else 1.dp,
+                    color = if (selected || isFavoriteBrand) BrandRed else item.level.color().copy(alpha = 0.6f),
+                    shape = CircleShape
+                )
                 .clickable(onClick = onClick)
                 .padding(start = 3.dp, end = if (item.price != null) 8.dp else 3.dp, top = 3.dp, bottom = 3.dp),
             verticalAlignment = Alignment.CenterVertically,

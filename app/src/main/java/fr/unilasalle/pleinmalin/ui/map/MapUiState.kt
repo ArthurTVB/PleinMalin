@@ -1,6 +1,7 @@
 package fr.unilasalle.pleinmalin.ui.map
 
 import androidx.annotation.StringRes
+import fr.unilasalle.pleinmalin.data.brand.model.KnownBrand
 import fr.unilasalle.pleinmalin.data.common.model.GeoPoint
 import fr.unilasalle.pleinmalin.data.fuel.model.FuelType
 import fr.unilasalle.pleinmalin.data.geocoding.model.City
@@ -19,6 +20,8 @@ data class MapUiState(
     val markers: List<MapMarker> = emptyList(),
     val userLocation: GeoPoint? = null,
     val vehicle: Vehicle? = null,
+    /** Enseigne favorite du profil : ses marqueurs sont mis en avant */
+    val favoriteBrand: KnownBrand? = null,
     val filters: MapFilters = MapFilters(),
     val favoritesOnly: Boolean = false,
     val showSearchAreaButton: Boolean = false,

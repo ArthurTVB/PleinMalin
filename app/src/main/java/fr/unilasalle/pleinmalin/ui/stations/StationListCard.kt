@@ -29,6 +29,7 @@ import fr.unilasalle.pleinmalin.ui.components.BrandBadge
 import fr.unilasalle.pleinmalin.ui.components.FuelBadge
 import fr.unilasalle.pleinmalin.ui.components.GlassSurface
 import fr.unilasalle.pleinmalin.ui.components.OpenStatusChip
+import fr.unilasalle.pleinmalin.ui.components.StatusChip
 import fr.unilasalle.pleinmalin.ui.components.knownBrand
 import fr.unilasalle.pleinmalin.ui.components.stationTitle
 import fr.unilasalle.pleinmalin.ui.map.components.color
@@ -51,6 +52,7 @@ import java.time.Instant
 fun StationListCard(
     item: StationListItem,
     now: Instant,
+    isFavoriteBrand: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -123,8 +125,14 @@ fun StationListCard(
                 Icon(painterResource(R.drawable.ic_directions), contentDescription = stringResource(R.string.list_go_there, title))
             }
         }
-        if (item.openStatus != OpenStatus.UNKNOWN) {
-            OpenStatusChip(item.openStatus, modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 10.dp))
+        if (item.openStatus != OpenStatus.UNKNOWN || isFavoriteBrand) {
+            Row(
+                modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 10.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                OpenStatusChip(item.openStatus)
+                if (isFavoriteBrand) StatusChip(stringResource(R.string.list_favorite_brand), BrandRed)
+            }
         }
     }
 }

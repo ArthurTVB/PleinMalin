@@ -129,6 +129,31 @@
     <string name="list_no_favorites_title">Aucun favori</string>
     <string name="list_no_favorites_message">Ajoutez des stations en favoris depuis leur fiche sur la carte pour les retrouver ici.</string>
 
+    <string name="list_favorite_brand">Votre enseigne</string>
+
+    <!-- Paramètres -->
+    <string name="settings_profile">Profil</string>
+    <string name="settings_name_error">Le prénom ne peut pas être vide : le précédent est conservé</string>
+    <string name="settings_brand">Enseigne favorite</string>
+    <string name="settings_brand_hint">Ses stations ressortent sur la carte et dans la liste.</string>
+    <string name="settings_radius">Rayon de recherche par défaut</string>
+    <string name="settings_radius_hint">Utilisé par l\'accueil et la liste des stations.</string>
+    <string name="settings_vehicles">Mes véhicules</string>
+    <string name="settings_replay_onboarding">Revoir l\'introduction</string>
+    <string name="settings_replay_onboarding_hint">Repasser par les étapes de bienvenue, pré-remplies avec vos informations</string>
+    <string name="settings_replay_confirm">L\'introduction va s\'afficher avec vos informations actuelles. Vous pourrez les modifier à chaque étape.</string>
+    <string name="settings_replay_start">Commencer</string>
+    <string name="settings_about">À propos</string>
+    <string name="settings_version">PleinMalin version %1$s</string>
+    <string name="settings_sources">Sources des données</string>
+    <string name="settings_source_prices">Prix, stations, services et horaires (Ministère de l\'Économie)</string>
+    <string name="settings_source_brands">Enseignes des stations</string>
+    <string name="settings_source_map">Fond de carte</string>
+    <string name="settings_source_geocoding">Recherche de ville</string>
+    <string name="settings_source_routing">Distance et durée des trajets</string>
+    <string name="settings_licenses">Prix : Licence Ouverte (Etalab). Enseignes et carte : © contributeurs OpenStreetMap, licence ODbL. Les prix sont indicatifs et peuvent avoir changé en station.</string>
+    <string name="settings_no_browser">Aucun navigateur installé.</string>
+
     <!-- Onboarding -->
     <string name="onboarding_progress" tools:ignore="PluralsCandidate">Étape %1$d sur %2$d</string>
     <string name="onboarding_start">Commencer</string>
@@ -198,7 +223,6 @@
     <string name="settings_title">Paramètres</string>
 
     <!-- Écrans provisoires (remplacés au fil des étapes) -->
-    <string name="settings_coming_soon">Profil, enseigne favorite et préférences de recherche.</string>
 
     <!-- Noms des carburants (codes des étiquettes européennes) -->
     <string name="fuel_gazole">Gazole</string>
@@ -207,6 +231,12 @@
     <string name="fuel_e10">SP95-E10</string>
     <string name="fuel_e85">Superéthanol E85</string>
     <string name="fuel_gplc">GPL</string>
+
+    <plurals name="settings_vehicle_count">
+        <item quantity="one">%d véhicule enregistré</item>
+        <item quantity="many">%d véhicules enregistrés</item>
+        <item quantity="other">%d véhicules enregistrés</item>
+    </plurals>
 
     <!-- Nombre de stations (pluriel) -->
     <plurals name="list_count">
