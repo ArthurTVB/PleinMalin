@@ -56,6 +56,7 @@ private data class DataSource(val name: String, val usageRes: Int, val url: Stri
 private val DATA_SOURCES = listOf(
     DataSource("prix-carburants (data.economie.gouv.fr)", R.string.settings_source_prices, "https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/"),
     DataSource("OpenStreetMap / Overpass", R.string.settings_source_brands, "https://www.openstreetmap.org/copyright"),
+    DataSource("Wikidata / Wikimedia Commons", R.string.settings_source_logos, "https://commons.wikimedia.org"),
     DataSource("OpenFreeMap", R.string.settings_source_map, "https://openfreemap.org"),
     DataSource("Géoplateforme IGN", R.string.settings_source_geocoding, "https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage"),
     DataSource("OSRM", R.string.settings_source_routing, "https://project-osrm.org")

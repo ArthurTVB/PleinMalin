@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import fr.unilasalle.pleinmalin.R
 import fr.unilasalle.pleinmalin.data.station.model.OpenStatus
 import fr.unilasalle.pleinmalin.ui.components.BrandBadge
+import fr.unilasalle.pleinmalin.ui.components.StationBrandBadge
 import fr.unilasalle.pleinmalin.ui.components.FuelBadge
 import fr.unilasalle.pleinmalin.ui.components.GlassSurface
 import fr.unilasalle.pleinmalin.ui.components.OpenStatusChip
@@ -61,7 +62,7 @@ fun StationListCard(
     val title = stationTitle(station)
     GlassSurface(modifier = modifier.fillMaxWidth(), onClick = onClick, contentPadding = PaddingValues(0.dp)) {
         Row(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-            BrandBadge(station.knownBrand, size = 40.dp)
+            StationBrandBadge(station, size = 40.dp)
             Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(

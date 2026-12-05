@@ -81,6 +81,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     // Haze : flou d'arrière-plan "verre dépoli" (repli en transparence avant Android 12)
     implementation(libs.haze.blur)
+    // Coil : chargement et cache des logos d'enseignes (images Wikimedia Commons)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okhttp)
 
     // Tests unitaires (ViewModel, mappers, calculs)
     testImplementation(libs.junit)

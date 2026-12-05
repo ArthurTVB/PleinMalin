@@ -33,6 +33,7 @@ import fr.unilasalle.pleinmalin.data.station.model.DayHours
 import fr.unilasalle.pleinmalin.data.station.model.Station
 import fr.unilasalle.pleinmalin.data.vehicle.model.Vehicle
 import fr.unilasalle.pleinmalin.ui.components.BrandBadge
+import fr.unilasalle.pleinmalin.ui.components.StationBrandBadge
 import fr.unilasalle.pleinmalin.ui.components.FuelBadge
 import fr.unilasalle.pleinmalin.ui.components.GlassSurface
 import fr.unilasalle.pleinmalin.ui.components.OpenStatusChip
@@ -138,7 +139,7 @@ fun StationDetails(
 @Composable
 private fun Header(station: Station, title: String, onClose: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
-        BrandBadge(station.knownBrand, size = 52.dp)
+        StationBrandBadge(station, size = 52.dp)
         Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(station.fullAddress(), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

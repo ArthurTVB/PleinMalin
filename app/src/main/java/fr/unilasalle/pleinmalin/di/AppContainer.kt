@@ -1,7 +1,12 @@
 package fr.unilasalle.pleinmalin.di
 
 import android.content.Context
+import fr.unilasalle.pleinmalin.data.brand.local.BrandSeedLoader
+import fr.unilasalle.pleinmalin.data.brand.local.seedDataStore
 import fr.unilasalle.pleinmalin.data.brand.remote.OverpassApi
+import fr.unilasalle.pleinmalin.data.brand.remote.WikidataApi
+import fr.unilasalle.pleinmalin.data.brand.repository.BrandLogoRepository
+import fr.unilasalle.pleinmalin.data.brand.repository.WikidataBrandLogoRepository
 import fr.unilasalle.pleinmalin.data.brand.repository.BrandRepository
 import fr.unilasalle.pleinmalin.data.brand.repository.OverpassBrandRepository
 import fr.unilasalle.pleinmalin.data.database.PleinMalinDatabase
@@ -13,6 +18,7 @@ import fr.unilasalle.pleinmalin.data.location.repository.FusedLocationRepository
 import fr.unilasalle.pleinmalin.data.location.repository.LocationRepository
 import fr.unilasalle.pleinmalin.data.network.createHttpClient
 import fr.unilasalle.pleinmalin.data.network.createRetrofit
+import fr.unilasalle.pleinmalin.data.network.withCallTimeout
 import fr.unilasalle.pleinmalin.data.profile.local.profileDataStore
 import fr.unilasalle.pleinmalin.data.profile.repository.DataStoreProfileRepository
 import fr.unilasalle.pleinmalin.data.profile.repository.ProfileRepository
@@ -27,6 +33,8 @@ import fr.unilasalle.pleinmalin.data.vehicle.repository.VehicleRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import okhttp3.OkHttpClient
 import retrofit2.create
 
 /**
@@ -43,15 +51,33 @@ class AppContainer(context: Context) {
 
     private val database: PleinMalinDatabase by lazy { createDatabase(appContext) }
 
-    private val httpClient by lazy { createHttpClient() }
+    /** Client HTTP partagé, aussi utilisé par Coil pour télécharger les logos. */
+    val httpClient: OkHttpClient by lazy { createHttpClient() }
+
+    val brandLogoRepository: BrandLogoRepository by lazy {
+        WikidataBrandLogoRepository(
+            api = createRetrofit(WikidataApi.BASE_URL, httpClient).create<WikidataApi>(),
+            dao = database.brandLogoDao()
+        )
+    }
 
     private val brandRepository: BrandRepository by lazy {
+        // 25 s maximum par serveur : un serveur saturé ne bloque pas le passage au suivant
+        val overpassClient = httpClient.withCallTimeout(OVERPASS_TIMEOUT_SECONDS)
         OverpassBrandRepository(
             apis = OverpassApi.SERVER_URLS.map {
-                createRetrofit(it, httpClient).create<OverpassApi>()
+                createRetrofit(it, overpassClient).create<OverpassApi>()
             },
-            dao = database.brandDao()
+            dao = database.brandDao(),
+            logoRepository = brandLogoRepository
         )
+    }
+
+    /** Importe en arrière-plan les enseignes et logos livrés avec l'app (premier lancement). */
+    fun importEmbeddedBrands() {
+        applicationScope.launch {
+            BrandSeedLoader(appContext.assets, database, appContext.seedDataStore).importIfNeeded()
+        }
     }
 
     val stationRepository: StationRepository by lazy {
@@ -81,5 +107,9 @@ class AppContainer(context: Context) {
 
     val routeRepository: RouteRepository by lazy {
         OsrmRouteRepository(createRetrofit(OsrmApi.BASE_URL, httpClient).create<OsrmApi>())
+    }
+
+    private companion object {
+        const val OVERPASS_TIMEOUT_SECONDS = 25L
     }
 }

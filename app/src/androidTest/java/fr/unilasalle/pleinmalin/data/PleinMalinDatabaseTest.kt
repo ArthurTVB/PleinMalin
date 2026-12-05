@@ -3,7 +3,10 @@ package fr.unilasalle.pleinmalin.data
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import fr.unilasalle.pleinmalin.data.brand.local.BrandEntity
+import fr.unilasalle.pleinmalin.data.brand.local.BrandSeedLoader
+import java.io.File
 import fr.unilasalle.pleinmalin.data.database.PleinMalinDatabase
 import fr.unilasalle.pleinmalin.data.fuel.model.FuelType
 import fr.unilasalle.pleinmalin.data.station.local.CachedPrice
@@ -88,6 +91,31 @@ class PleinMalinDatabaseTest {
         dao.addFavorite(FavoriteStationEntity(2, addedAt = 0))
         dao.deleteStale(olderThan = 100)
         assertEquals(listOf(2L), dao.observeInBounds(49.0, 2.0, 50.0, 3.0).first().map { it.station.id })
+    }
+
+    @Test
+    fun embeddedBrandsAreImportedOnceWithoutOverwritingFresherData() = runTest {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val storeFile = File(context.cacheDir, "seed-test-${System.nanoTime()}.preferences_pb")
+        val seedStore = PreferenceDataStoreFactory.create(produceFile = { storeFile })
+        // Enseigne déjà connue et plus récente (venue d'Overpass) pour la station 80000013
+        db.brandDao().upsertAll(listOf(BrandEntity(80000013, "Enseigne récente", null, fetchedAt = 42)))
+
+        val loader = BrandSeedLoader(context.assets, db, seedStore, clock = { 1_000L })
+        loader.importIfNeeded()
+
+        val known = db.brandDao().getKnownStationIds(listOf(80000008L, 80000013L), since = 0)
+        assertEquals(setOf(80000008L, 80000013L), known.toSet())
+        val names = db.brandDao().getAllBrandNames()
+        assertTrue("Enseigne récente" in names)                    // pas écrasée par l'import
+        assertTrue(names.size > 30)                                // toutes les enseignes de France
+        assertTrue(db.brandLogoDao().getKnownIds(listOf("Q154037", "Q1273376")).size == 2)
+
+        // Deuxième lancement : rien n'est réimporté
+        db.brandDao().upsertAll(listOf(BrandEntity(80000008L, "Modifiée", null, fetchedAt = 5)))
+        loader.importIfNeeded()
+        assertTrue("Modifiée" in db.brandDao().getAllBrandNames())
+        storeFile.delete()
     }
 
     private fun station(id: Long, lat: Double, lon: Double, fetchedAt: Long = 1_000) = StationEntity(

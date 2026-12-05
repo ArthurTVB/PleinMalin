@@ -148,10 +148,11 @@
     <string name="settings_sources">Sources des données</string>
     <string name="settings_source_prices">Prix, stations, services et horaires (Ministère de l\'Économie)</string>
     <string name="settings_source_brands">Enseignes des stations</string>
+    <string name="settings_source_logos">Logos des enseignes</string>
     <string name="settings_source_map">Fond de carte</string>
     <string name="settings_source_geocoding">Recherche de ville</string>
     <string name="settings_source_routing">Distance et durée des trajets</string>
-    <string name="settings_licenses">Prix : Licence Ouverte (Etalab). Enseignes et carte : © contributeurs OpenStreetMap, licence ODbL. Les prix sont indicatifs et peuvent avoir changé en station.</string>
+    <string name="settings_licenses">Prix : Licence Ouverte (Etalab). Enseignes et carte : © contributeurs OpenStreetMap, licence ODbL. Logos : Wikimedia Commons, marques de leurs propriétaires respectifs. Les prix sont indicatifs et peuvent avoir changé en station.</string>
     <string name="settings_no_browser">Aucun navigateur installé.</string>
 
     <!-- Onboarding -->

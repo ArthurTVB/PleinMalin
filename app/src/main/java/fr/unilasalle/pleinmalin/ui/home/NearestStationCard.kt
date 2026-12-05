@@ -18,6 +18,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import fr.unilasalle.pleinmalin.R
 import fr.unilasalle.pleinmalin.ui.components.BrandBadge
+import fr.unilasalle.pleinmalin.ui.components.StationBrandBadge
 import fr.unilasalle.pleinmalin.ui.components.FuelBadge
 import fr.unilasalle.pleinmalin.ui.components.GlassSurface
 import fr.unilasalle.pleinmalin.ui.components.OpenStatusChip
@@ -54,7 +55,7 @@ fun NearestStationCard(
             modifier = Modifier.padding(top = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            BrandBadge(brand = station.knownBrand, size = 48.dp)
+            StationBrandBadge(station, size = 48.dp)
             Column(modifier = Modifier.weight(1f).padding(start = 12.dp)) {
                 Text(stationTitle(station), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(

@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import fr.unilasalle.pleinmalin.data.brand.repository.BrandLogoRepository
 import fr.unilasalle.pleinmalin.data.profile.repository.ProfileRepository
 import fr.unilasalle.pleinmalin.ui.util.pleinMalinApplication
 import kotlinx.coroutines.flow.SharingStarted
@@ -20,16 +21,29 @@ sealed interface AppUiState {
     data object Ready : AppUiState
 }
 
-/** Décide entre onboarding (premier lancement) et application principale. */
-class AppViewModel(profileRepository: ProfileRepository) : ViewModel() {
+/**
+ * Décide entre onboarding (premier lancement) et application principale,
+ * et fournit à toute l'interface les logos d'enseignes connus.
+ */
+class AppViewModel(
+    profileRepository: ProfileRepository,
+    brandLogoRepository: BrandLogoRepository
+) : ViewModel() {
 
     val uiState: StateFlow<AppUiState> = profileRepository.observeProfile()
         .map { if (it.onboardingCompleted) AppUiState.Ready else AppUiState.Onboarding }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), AppUiState.Loading)
 
+    /** Identifiant Wikidata → adresse du logo ; se complète au fil des téléchargements. */
+    val logoUrls: StateFlow<Map<String, String>> = brandLogoRepository.observeLogoUrls()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
     companion object {
         val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer { AppViewModel(pleinMalinApplication().container.profileRepository) }
+            initializer {
+                val container = pleinMalinApplication().container
+                AppViewModel(container.profileRepository, container.brandLogoRepository)
+            }
         }
     }
 }

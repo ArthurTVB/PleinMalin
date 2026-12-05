@@ -33,7 +33,7 @@ PleinMalin est une application Android (Kotlin, Jetpack Compose) qui affiche les
 
 **Accueil** — « Bonjour, Prénom », station la plus proche vendant un carburant du véhicule (distance et durée du trajet, ouverture, prix et fraîcheur du prix), prix les plus bas et moyens dans le rayon, tuiles du véhicule (coût du plein, économie possible, autonomie).
 
-**Carte** — toutes les stations avec le logo de leur enseigne et le prix coloré (vert = moins cher, rouge = plus cher) ; regroupement des stations quand on dézoome ; chargement limité à la zone affichée avec 10 km préchargés autour ; bouton *Rechercher dans cette zone* ; recherche d'une ville ; filtres (carburant, prix maximal, enseignes, ouvert maintenant) ; favoris uniquement ; recentrage sur la position.
+**Carte** — toutes les stations avec le vrai logo de leur enseigne et le prix coloré (vert = moins cher, rouge = plus cher) ; regroupement des stations quand on dézoome ; chargement limité à la zone affichée avec 10 km préchargés autour ; bouton *Rechercher dans cette zone* ; recherche d'une ville ; filtres (carburant, prix maximal, enseignes, ouvert maintenant) ; favoris uniquement ; recentrage sur la position.
 
 **Fiche station** — trajet et durée, coût du carburant pour s'y rendre, coût d'un plein, tous les prix et ruptures, services, horaires, ajout aux favoris, bouton *Y aller* qui ouvre l'application GPS installée (Google Maps, Waze…).
 
@@ -82,8 +82,8 @@ ou en ligne de commande : `adb emu geo fix 2.2957 49.8941` (longitude, latitude 
 ## Tests
 
 ```bash
-./gradlew testDebugUnitTest            # 111 tests unitaires (JVM, sans appareil)
-./gradlew connectedDebugAndroidTest    # 15 tests d'interface et de base de données (appareil requis)
+./gradlew testDebugUnitTest            # 117 tests unitaires (JVM, sans appareil)
+./gradlew connectedDebugAndroidTest    # 16 tests d'interface et de base de données (appareil requis)
 ./gradlew lintDebug                    # analyse statique
 ```
 
@@ -127,7 +127,8 @@ app/src/main/java/fr/unilasalle/pleinmalin/
 | Source | Utilisation | Licence |
 |---|---|---|
 | [Prix des carburants — flux instantané v2](https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/) (Ministère de l'Économie) | Stations, prix, ruptures, services, horaires | Licence Ouverte (Etalab) |
-| [OpenStreetMap](https://www.openstreetmap.org/copyright) via l'API [Overpass](https://overpass-api.de) | Enseignes des stations | ODbL |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) (extrait embarqué + API [Overpass](https://overpass-api.de)) | Enseignes des stations | ODbL |
+| [Wikidata](https://www.wikidata.org) et [Wikimedia Commons](https://commons.wikimedia.org) | Logos des enseignes | CC0 (Wikidata) / licence propre à chaque fichier |
 | [OpenFreeMap](https://openfreemap.org) | Fond de carte | ODbL (données OpenStreetMap) |
 | [Géoplateforme IGN](https://geoservices.ign.fr/documentation/services/services-geoplateforme/geocodage) | Recherche de ville | Licence Ouverte |
 | [OSRM](https://project-osrm.org) | Distance et durée des trajets | BSD (logiciel) / ODbL (données) |
